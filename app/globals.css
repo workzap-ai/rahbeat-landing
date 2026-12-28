@@ -100,7 +100,7 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.75rem); }
 /* the ride */
 .road-sec { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; display: flex; flex-direction: column; padding-top: 4.25rem; }
 .road-sky { position: absolute; inset: 0; background: var(--sky); }
-.road-sun { position: absolute; left: 8vw; top: 9rem; width: clamp(3.5rem, 7vw, 6rem); aspect-ratio: 1; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 0 1.25rem rgb(255 217 138 / .3); }
+.road-sun { position: absolute; left: 8vw; top: 12rem; width: clamp(3.5rem, 7vw, 6rem); aspect-ratio: 1; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 0 1.25rem rgb(255 217 138 / .3); }
 .road-town { width: 140%; height: min(17rem, 30svh); bottom: 7rem; color: #3f66b0; opacity: .22; }
 .road-top { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding: .75rem var(--pad) 0; }
 .road-top h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
@@ -130,7 +130,7 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.75rem); }
 .pin { position: absolute; z-index: 1; right: -.5rem; top: -.5rem; width: 2.2rem; height: 2.2rem; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--blue); border: .55rem solid var(--paper); box-shadow: var(--shadow); }
 .ground { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 4.5rem; background: #25395f; border-top: .5rem solid #86a9e0; }
 .lane { position: absolute; left: 0; right: 0; top: 35%; height: .35rem; background: repeating-linear-gradient(90deg, var(--paper) 0 3rem, transparent 3rem 6rem); }
-.truck { position: absolute; z-index: 4; left: 2vw; bottom: 1.6rem; width: clamp(9.5rem, 21vw, 19rem); animation: jolt .45s ease-in-out infinite alternate; }
+.truck { position: absolute; z-index: 4; left: 2vw; bottom: 1.6rem; width: clamp(7.5rem, min(20vw, 30svh), 19rem); animation: jolt .45s ease-in-out infinite alternate; }
 @keyframes jolt { to { translate: 0 -.15rem; } }
 .truck .spokes circle { fill: none; }
 .truck .spokes rect { fill: #5b6b88; }
@@ -143,9 +143,7 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.75rem); }
 .monitor { position: relative; justify-self: center; width: min(70rem, 100%); perspective: 80rem; }
 .screen3d { position: relative; overflow: hidden; border-radius: 1.25rem; border: .5rem solid var(--ink); border-top-width: 0; background: var(--paper); box-shadow: 0 3rem 4rem -2rem rgb(12 27 51 / .5); transform-origin: 50% 60%; }
 .screen3d img { width: 100%; height: auto; aspect-ratio: 1420 / 898; object-fit: cover; object-position: top; }
-.screen3d .bar { display: block; height: 1.6rem; background: var(--ink) radial-gradient(circle, var(--sky) 30%, transparent 34%) 0 50% / 1rem 1rem repeat-x; -webkit-mask: none; background-size: 1rem 1rem; }
-.scan { position: absolute; inset: 0 auto 0 0; width: 30%; background: linear-gradient(90deg, transparent, rgb(29 78 216 / .22)); border-right: 2px solid var(--blue); animation: scan 4s linear infinite; pointer-events: none; }
-@keyframes scan { from { translate: -100% 0; } to { translate: 340% 0; } }
+.screen3d .bar { display: block; height: 1.6rem; background: radial-gradient(circle at .9rem 50%, var(--sky) .24rem, transparent .27rem), radial-gradient(circle at 1.8rem 50%, var(--sky) .24rem, transparent .27rem), radial-gradient(circle at 2.7rem 50%, var(--sky) .24rem, transparent .27rem), var(--ink); }
 .ping-chip { position: absolute; z-index: 2; padding: .6rem 1.1rem; border-radius: 99px; background: var(--paper); box-shadow: 0 1.25rem 2rem -.75rem rgb(12 27 51 / .5); font-weight: 500; font-size: clamp(.75rem, 1.4vw, .95rem); white-space: nowrap; }
 .ping-chip::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .5rem; border-radius: 50%; background: var(--blue); animation: beat 1.4s ease-out infinite; }
 @keyframes beat { from { box-shadow: 0 0 0 0 rgb(29 78 216 / .6); } to { box-shadow: 0 0 0 .7rem rgb(29 78 216 / 0); } }
@@ -244,16 +242,16 @@ footer p { max-width: 38rem; font-size: .9rem; color: var(--ink-2); }
 
 /* evening */
 .night { position: relative; overflow: hidden; background: linear-gradient(var(--ground), #2c3f73 14rem, #0c1b33 32rem); color: var(--paper); }
-.night .ask { position: relative; z-index: 1; padding-top: 16rem; }
+.night .ask { position: relative; z-index: 1; padding-top: 9rem; }
 .night .ask h2 { color: var(--paper); }
 .night .ask p { color: #c9d8f4; }
 .night .form { color: var(--ink); }
 .night .form p.hint { color: var(--ink-2); }
 .night .clocked { display: inline-block; margin: 0 0 1rem; padding: .25rem .9rem; border-radius: 99px; border: 1px solid #4a5f8f; font-variant-numeric: tabular-nums; }
-.stars { position: absolute; inset: 14rem 0 0; }
+.stars { position: absolute; inset: 8rem 0 0; }
 .stars i { position: absolute; border-radius: 50%; background: var(--paper); animation: twinkle 2.6s ease-in-out infinite; }
 @keyframes twinkle { 50% { opacity: .15; } }
-.moon { position: absolute; right: 8%; top: 13rem; width: clamp(3.5rem, 8vw, 7rem); aspect-ratio: 1; border-radius: 50%; box-shadow: inset -1.5rem .5rem 0 0 #ffe9b8; rotate: -20deg; }
+.moon { position: absolute; right: 8%; top: 6rem; width: clamp(3.5rem, 8vw, 7rem); aspect-ratio: 1; border-radius: 50%; box-shadow: inset -1.5rem .5rem 0 0 #ffe9b8; rotate: -20deg; }
 .shooting { position: absolute; top: 17rem; left: 10%; width: 9rem; height: 2px; background: linear-gradient(90deg, transparent, var(--paper)); rotate: 18deg; opacity: 0; animation: shoot 6s ease-in infinite; }
 @keyframes shoot { 0%, 70% { opacity: 0; transform: translateX(0); } 75% { opacity: 1; } 90%, 100% { opacity: 0; transform: translateX(40rem); } }
 .night-town { position: relative; display: block; margin-bottom: -1px; color: #1b2f57; }
@@ -294,3 +292,26 @@ main { overflow-x: clip; }
 .looks img { display: block; width: 100%; height: auto; border-radius: 1.35rem; }
 .looks .warm { position: absolute; inset: 0; }
 @media (min-width: 62rem) { .looks ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* phones and tablets: give the screen the room, and keep messages off the middle of it */
+@media (max-width: 61.99rem) {
+  .stop { grid-template-rows: auto minmax(0, 1fr) 5.5rem; }
+  .stop .said { left: 0; right: 0; top: auto; bottom: 9%; width: max-content; margin-inline: auto; }
+}
+@media (max-width: 61.99rem) and (max-height: 47rem) {
+  .stop { grid-template-rows: auto minmax(0, 1fr); padding-bottom: 7.5rem; }
+  .place, .road-top p, .info p { display: none; }
+  .road-top { padding-top: .25rem; gap: .25rem; }
+  .road-top h2 { font-size: 1.5rem; }
+  .hud div { display: flex; align-items: baseline; gap: .35rem; }
+  .hud dd { font-size: 1rem; }
+  .info h3 { font-size: 1.3rem; margin-top: .2rem; }
+}
+@media (max-width: 40rem) {
+  .screen3d img { aspect-ratio: 4 / 3; object-position: 12% top; }
+  .monitor { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .screen3d { width: 100%; }
+  .ping-chip { position: static; }
+}
+@media (max-width: 24rem) { .pick button { padding: 0 .55rem; font-size: .85rem; } .pick div { gap: .15rem; padding: .3rem; } }
+.art figcaption { bottom: -1.5rem; }

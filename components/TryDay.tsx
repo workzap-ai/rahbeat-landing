@@ -78,15 +78,16 @@ export function TryDay({ trade }: { trade: Trade }) {
   const done = Math.min(at.stop, trade.stops.length);
 
   useMotion(root, () => {
-    gsap.timeline({ scrollTrigger: { trigger: ".stage", start: "top 85%", end: "top 25%", scrub: 0.6 } })
-      .from(".stage > .phone", { x: -260, rotationY: 55, rotation: -10, autoAlpha: 0, transformPerspective: 900 }, 0)
-      .from(".stage > .board", { x: 260, rotationY: -55, rotation: 10, autoAlpha: 0, transformPerspective: 900 }, 0);
+    const far = () => (window.innerWidth < 992 ? 60 : 260);
+    gsap.timeline({ scrollTrigger: { trigger: ".stage", start: "top 98%", end: "top 55%", scrub: 0.6, invalidateOnRefresh: true } })
+      .from(".stage > .phone", { x: () => -far(), rotationY: 55, rotation: -10, autoAlpha: 0, transformPerspective: 900 }, 0)
+      .from(".stage > .board", { x: () => far(), rotationY: -55, rotation: 10, autoAlpha: 0, transformPerspective: 900 }, 0);
   });
 
   return (
     <section className="try" id="try" ref={root} aria-labelledby="try-h">
       <div className="head">
-        <h2 id="try-h">Run a {trade.person.toLowerCase()}’s day</h2>
+        <h2 id="try-h">{`Run a ${trade.person.toLowerCase()}’s day`}</h2>
         <p>Watch it play, or tap the dark button yourself</p>
       </div>
 

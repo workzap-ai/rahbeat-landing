@@ -8,7 +8,7 @@ import { Looks } from "./Looks";
 import { Rahbeat } from "./Logo";
 import { Night } from "./Night";
 import { Owner } from "./Owner";
-import { Road } from "./Road";
+import { Road, STOPS } from "./Road";
 import { Screens } from "./Screens";
 import { TryDay } from "./TryDay";
 
@@ -51,8 +51,14 @@ export function Site() {
     ScrollTrigger.create({
       start: 0, end: "max",
       onUpdate: (s) => {
-        const m = Math.round(480 + s.progress * 600);
-        clock.textContent = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+        // 08:00 up to the first stop, then exactly the time of the stop on the road, then on to 18:00
+        const ride = ScrollTrigger.getById("ride");
+        const y = s.scroll();
+        const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
+        if (!ride) return;
+        clock.textContent = y < ride.start ? hm(Math.floor(480 + (y / ride.start) * 271))
+          : y <= ride.end ? STOPS[Math.round(ride.progress * (STOPS.length - 1))].time
+          : hm(Math.floor(1065 + ((y - ride.end) / Math.max(1, s.end - ride.end)) * 15));
         gsap.set(".clock i", { rotation: s.progress * 720 });
         gsap.set(".progress", { scaleX: s.progress });
       },

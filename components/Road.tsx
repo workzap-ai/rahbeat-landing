@@ -8,11 +8,11 @@ import { Count } from "./Count";
 import { Skyline } from "./Hero";
 
 // One visit, then the end of the day. Times and figures match the design screens, all invented.
-const STOPS = [
-  { time: "12:31", shot: "home", sign: "Front door", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 3, order: 0, paid: 0 },
-  { time: "12:34", shot: "visit", sign: "Shelf", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 3, order: 0, paid: 0 },
-  { time: "12:40", shot: "order", sign: "Counter", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 3, order: 7560, paid: 0 },
-  { time: "12:47", shot: "payment", sign: "Cash desk", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment Rs 12,500 recorded", visits: 3, order: 7560, paid: 12500 },
+export const STOPS = [
+  { time: "12:31", shot: "home", sign: "Front door", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
+  { time: "12:34", shot: "visit", sign: "Shelf", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
+  { time: "12:40", shot: "order", sign: "Counter", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
+  { time: "12:47", shot: "payment", sign: "Cash desk", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment Rs 12,500 recorded", visits: 2, order: 7560, paid: 12500 },
   { time: "17:45", shot: "endday", sign: "Depot", title: "Close the day", text: "Visits, orders and money in one summary for the owner.", toast: "Day ended", visits: 5, order: 92300, paid: 55000 },
 ];
 
@@ -62,7 +62,7 @@ export function Road() {
     const ride = gsap.to(track, {
       x: () => -far(), ease: "none",
       scrollTrigger: {
-        trigger: root.current, start: "top top", end: () => `+=${far() * 1.25}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
+        id: "ride", trigger: root.current, start: "top top", end: () => `+=${far() * 1.25}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
         onUpdate: (s) => {
           setAt(Math.round(s.progress * (STOPS.length - 1)));
           spin.forEach((set) => set(s.progress * 5400));
