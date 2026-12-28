@@ -1,16 +1,7 @@
-# Rahbeat by Workzap
+# Rahbeat by Workzap: landing page
 
-Landing page for Rahbeat, a field sales app for distributors. Built with Next.js, GSAP and Lenis.
+Next.js static export with plain CSS, in the "Soft sky" theme. `npm run dev`, `npm run build`.
 
-```
-npm install
-npm run dev     # http://localhost:3217
-npm run build   # static site in out/
-```
-
-Every push to `main` publishes the site with GitHub Pages.
-
-Shops, people, products and figures shown are illustrative. iPhone screens are previews: there is no iPhone app yet.
-Product photos are from StockSnap (CC0) with the Workzap logo added digitally. Inter is under the SIL Open Font License.
-
-© Workzap. All rights reserved.
+The page is a working demo: pick a trade, switch parts on or off, run a day on the phone and watch the office board.
+All names and figures are invented (`lib/trades.ts`). The office board and multi-trade setup are in design, and the page says so.
+A push to `main` publishes to GitHub Pages.

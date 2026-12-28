@@ -14,7 +14,7 @@ export function Rahbeat() {
       <svg className="rb-mark" viewBox="0 0 64 64" aria-hidden="true">
         <rect width="64" height="64" rx="17" fill="var(--blue)" />
         <path className="rb-road" d="M21 49V30c0-8 6-13 14-13h5" fill="none" stroke="var(--paper)" strokeWidth="8" strokeLinecap="round" />
-        <circle className="rb-stop" cx="47" cy="17" r="7" fill="var(--yellow)" />
+        <circle className="rb-stop" cx="47" cy="17" r="7" fill="var(--sky)" />
       </svg>
       <span className="rb-word">
         rahbeat

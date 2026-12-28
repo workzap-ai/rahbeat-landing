@@ -33,7 +33,7 @@ export function DemoForm() {
       <label>Your name<input name="name" required autoComplete="name" maxLength={80} /></label>
       <label>Business<input name="business" required autoComplete="organization" maxLength={80} /></label>
       <label className="wide">Message (optional)<textarea name="note" rows={3} maxLength={500} /></label>
-      <button className="btn btn-yellow wide" type="submit">Open WhatsApp</button>
+      <button className="btn wide" type="submit">Open WhatsApp</button>
       <p className="wide hint" aria-live="polite">
         {href ? <>WhatsApp did not open? <a href={href} target="_blank" rel="noopener noreferrer">Open the chat</a>.</> : "Your message goes to pi, Workzap’s AI assistant on WhatsApp. You press send there."}
       </p>
