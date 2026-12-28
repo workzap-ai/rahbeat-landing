@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import { asset } from "@/lib/asset";
+import { gsap, useMotion } from "@/lib/motion";
 
 // Pictures of our designs, all with invented data. None of this is a released product.
 const FIELD = [
@@ -10,52 +14,48 @@ const FIELD = [
   ["payment", "Record money", "Payment screen with the amount and receipt number"],
   ["endday", "Close the day", "End of day summary"],
 ];
-const OWNER = [
-  ["today", "Today at a glance", "Owner home screen with visits done, orders and money collected"],
-  ["map", "Where the team is", "Map with each person and their route"],
-  ["person", "Replay a day", "One person’s route with stops and times"],
-  ["ok", "Approve from anywhere", "Orders and visits waiting for approval"],
-];
 
-/** An endless row that glides by itself. */
-function Strip({ kind, shots, width, height, label, reverse }: { kind: string; shots: string[][]; width: number; height: number; label: string; reverse?: boolean }) {
-  // each half has to be wider than a desktop screen, so short sets are repeated
-  const half = shots.length < 6 ? [...shots, ...shots] : shots;
+/** A stack of screens that opens into a fan on wide screens and deals itself out on phones. */
+export function Screens() {
+  const root = useRef<HTMLElement>(null);
+
+  useMotion(root, () => {
+    const mm = gsap.matchMedia(root);
+    const cards = gsap.utils.toArray<HTMLElement>(".deck li");
+    const mid = (cards.length - 1) / 2;
+
+    mm.add("(min-width: 62rem)", () => {
+      const step = () => Math.min(170, (window.innerWidth - 320) / 6);
+      gsap.fromTo(cards, { x: 0, y: (i) => i * -4, rotation: 0, scale: 0.9 }, {
+        x: (i) => (i - mid) * step(), y: (i) => (i - mid) ** 2 * 11, rotation: (i) => (i - mid) * 6, scale: 1, ease: "power1.inOut",
+        scrollTrigger: { trigger: ".deck", start: "top 85%", end: "center 45%", scrub: 0.6, invalidateOnRefresh: true },
+      });
+    });
+
+    mm.add("(max-width: 61.99rem)", () => {
+      const deal = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 4rem", end: "+=1800", pin: true, scrub: 0.5 } });
+      // the first screen is on top; each one is thrown to the side to show the next
+      cards.slice(0, -1).forEach((c, i) => deal.to(c, { xPercent: i % 2 ? 170 : -170, y: -40, rotation: i % 2 ? 28 : -28, autoAlpha: 0, ease: "power1.in" }));
+      gsap.set(cards, { zIndex: (i) => cards.length - i, rotation: (i) => (i % 3 - 1) * 2 });
+    });
+  });
+
   return (
-    <div className={`marquee${reverse ? " reverse" : ""}`}>
-      <ul aria-label={label}>
-        {[...half, ...half].map(([id, title, alt], i) => (
-          <li key={i} aria-hidden={i >= shots.length}>
+    <section className="fan" ref={root} aria-labelledby="field-h">
+      <div className="head">
+        <span className="tag">Design preview</span>
+        <h2 id="field-h">Every screen of the field app</h2>
+        <p>For the person doing the visits. Scroll to open the set.</p>
+      </div>
+      <ul className="deck">
+        {FIELD.map(([id, title, alt]) => (
+          <li key={id} tabIndex={0}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/shots/${kind}-${id}.webp`)} width={width} height={height} alt={i < shots.length ? alt : ""} loading="lazy" />
+            <img src={asset(`/shots/rep-${id}.webp`)} width={370} height={772} alt={alt} />
             <p>{title}</p>
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-const Tag = () => <span className="tag">Design preview</span>;
-
-export function Screens() {
-  return (
-    <>
-      <section className="shots" aria-labelledby="field-h">
-        <div className="head"><Tag /><h2 id="field-h">The app in the field</h2><p>For the person doing the visits.</p></div>
-        <Strip kind="rep" shots={FIELD} width={370} height={772} label="Field app screens" />
-      </section>
-      <section className="shots" aria-labelledby="owner-h">
-        <div className="head"><Tag /><h2 id="owner-h">A separate app for the owner</h2><p>For owners and managers: the team, the map and what is waiting.</p></div>
-        <Strip reverse kind="own" shots={OWNER} width={585} height={1266} label="Owner app screens" />
-      </section>
-      <section className="shots" aria-labelledby="web-h">
-        <div className="head"><Tag /><h2 id="web-h">Live tracking on the web</h2><p>The owner’s website shows the whole team on one map.</p></div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="web">
-          <img src={asset("/shots/web-live.webp")} width={1420} height={1030} alt="Owner website overview with a live map, a card for each person and the day’s visits, orders and payments" loading="lazy" />
-        </div>
-      </section>
-    </>
+    </section>
   );
 }

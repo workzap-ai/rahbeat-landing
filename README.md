@@ -1,7 +1,8 @@
 # Rahbeat by Workzap: landing page
 
-Next.js static export with plain CSS, in the "Soft sky" theme. `npm run dev`, `npm run build`.
+Next.js static export with plain CSS and GSAP, in the "Soft sky" theme. `npm run dev`, `npm run build`.
 
-The page is a working demo: pick a trade, switch parts on or off, run a day on the phone and watch the office board.
-All names and figures are invented (`lib/trades.ts`). The office board and multi-trade setup are in design, and the page says so.
+The page is one working day: a clock in the bar, a route you ride by scrolling, both app themes, the owner's website and app, a playable day and an evening sign-off.
+Scroll animations live in each component and use `lib/motion.ts`. Animation is always on, by the owner's choice.
+All names and figures are invented. `rep-*`, `own-*` and `web-live` pictures are design previews; `sky-*` and `orange-*` come from the Android test build.
 A push to `main` publishes to GitHub Pages.
