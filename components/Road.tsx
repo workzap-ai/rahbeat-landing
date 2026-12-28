@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { asset } from "@/lib/asset";
+import { Device, Screen } from "./Device";
+import { Sky } from "./Sky";
 import { gsap, useMotion } from "@/lib/motion";
 import { rs } from "@/lib/trades";
 import { Count } from "./Count";
@@ -9,6 +11,7 @@ import { Skyline } from "./Hero";
 
 // One visit, then the end of the day. Times and figures match the design screens, all invented.
 export const STOPS = [
+  { time: "12:20", shot: "travel", sign: "On the way", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "8 min to go", visits: 2, order: 0, paid: 0 },
   { time: "12:31", shot: "home", sign: "Front door", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
   { time: "12:34", shot: "visit", sign: "Shelf", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
   { time: "12:40", shot: "order", sign: "Counter", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
@@ -33,10 +36,22 @@ function Shop({ name }: { name: string }) {
   );
 }
 
+/** What happens at a stop: a camera flash, parcels leaving, coins coming in, confetti at the end. */
+function Effect({ shot }: { shot: string }) {
+  const kind = ({ visit: "flash", order: "parcels", payment: "coins", endday: "confetti" } as Record<string, string>)[shot];
+  if (!kind) return null;
+  return (
+    <span className={`fx ${kind}`} aria-hidden="true">
+      {Array.from({ length: kind === "flash" ? 1 : kind === "confetti" ? 26 : 5 }, (_, i) => <i key={i} style={{ "--i": i, "--x": `${(i * 61.8) % 100}%` } as React.CSSProperties} />)}
+    </span>
+  );
+}
+
 /** The truck from the app's own home screen, with turning hubs drawn over its wheels. */
 function Truck() {
   return (
     <svg className="truck" viewBox="0 0 760 393" aria-hidden="true">
+      {[0, 1, 2].map((i) => <circle key={i} className="puff" cx="20" cy="325" r="16" style={{ animationDelay: `${i * 0.33}s` }} />)}
       <image href={asset("/truck.webp")} width="760" height="393" />
       {[147, 601].map((cx) => (
         <g className="spokes" key={cx}>
@@ -71,6 +86,7 @@ export function Road() {
     });
     const along = () => ({ trigger: root.current, start: "top top", end: () => `+=${far() * 1.25}`, scrub: 0.7, invalidateOnRefresh: true });
     gsap.to(".lane", { backgroundPositionX: () => `${-far() * 1.6}px`, ease: "none", scrollTrigger: along() });
+    gsap.to(".street", { backgroundPositionX: () => `${-far() * 0.9}px`, ease: "none", scrollTrigger: along() });
     gsap.to(".road-town", { xPercent: -28, ease: "none", scrollTrigger: along() });
     gsap.to(".road-sky", { keyframes: { backgroundColor: ["#bbd4f6", "#dbe9fc", "#ffe6c4", "#f6c7ae", "#8ea3da"] }, ease: "none", scrollTrigger: along() });
     gsap.to(".road-sun", { keyframes: { x: ["0vw", "20vw", "40vw", "60vw", "76vw"], y: [60, -10, -30, 10, 110] }, ease: "none", scrollTrigger: along() });
@@ -97,7 +113,9 @@ export function Road() {
     <section className="road-sec" id="road" ref={root} aria-labelledby="road-h">
       <div className="road-sky" />
       <div className="road-sun" aria-hidden="true" />
+      <Sky />
       <Skyline className="road-town" seed={2} />
+      <div className="street" aria-hidden="true" />
 
       <div className="road-top">
         <div>
@@ -112,7 +130,7 @@ export function Road() {
       </div>
 
       <ol className="track">
-        {STOPS.map((s) => (
+        {STOPS.map((s, i) => (
           <li className="stop" key={s.time}>
             <div className="info">
               <time>{s.time}</time>
@@ -120,9 +138,10 @@ export function Road() {
               <p>{s.text}</p>
             </div>
             <div className="shot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(`/shots/rep-${s.shot}.webp`)} width={370} height={772} alt={`Design preview: ${s.title}`} />
+              <Device os={i % 2 ? "ios" : "droid"}><Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `Design preview: ${s.title}`} /></Device>
               <span className="said">{s.toast}</span>
+              <span className="os">{i % 2 ? "iPhone, coming" : "Android"}</span>
+              <Effect shot={s.shot} />
             </div>
             <div className="place">
               <span className="pin" aria-hidden="true" />

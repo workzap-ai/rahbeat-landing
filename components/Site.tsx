@@ -56,7 +56,7 @@ export function Site() {
         const y = s.scroll();
         const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
         if (!ride) return;
-        clock.textContent = y < ride.start ? hm(Math.floor(480 + (y / ride.start) * 271))
+        clock.textContent = y < ride.start ? hm(Math.floor(480 + (y / ride.start) * 260))
           : y <= ride.end ? STOPS[Math.round(ride.progress * (STOPS.length - 1))].time
           : hm(Math.floor(1065 + ((y - ride.end) / Math.max(1, s.end - ride.end)) * 15));
         gsap.set(".clock i", { rotation: s.progress * 720 });

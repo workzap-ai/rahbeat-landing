@@ -13,11 +13,14 @@ export function Looks() {
 
   useMotion(root, () => {
     gsap.from(".looks li", { y: (i) => 140 + i * 60, rotation: (i) => [-14, 8, -8, 14][i], autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: ".looks ul", start: "top 95%", end: "top 55%", scrub: 0.6 } });
-    gsap.timeline({ scrollTrigger: { trigger: ".looks ul", start: "top 50%", end: "+=55%", scrub: 0.5 } })
-      .fromTo(".looks .warm", { clipPath: "polygon(0% 0%, 0% 0%, -45% 100%, -45% 100%)" }, { clipPath: "polygon(0% 0%, 145% 0%, 100% 100%, -45% 100%)", ease: "none", stagger: 0.25, duration: 1 }, 0)
-      .to(root.current, { backgroundColor: "#ffe9da", ease: "none", duration: 1.75 }, 0)
-      .to(".name-sky", { yPercent: -100, duration: 0.6 }, 0.6)
-      .to(".name-orange", { yPercent: -100, duration: 0.6 }, 0.6);
+    gsap.utils.toArray<HTMLElement>(".looks li").forEach((li, i) => {
+      gsap.fromTo(li.querySelector(".warm"), { clipPath: "polygon(0% 0%, 0% 0%, -45% 100%, -45% 100%)" },
+        { clipPath: "polygon(0% 0%, 145% 0%, 100% 100%, -45% 100%)", ease: "none", scrollTrigger: { trigger: li, start: () => `top ${62 - i * 4}%`, end: () => `top ${22 - i * 4}%`, scrub: 0.5 } });
+    });
+    gsap.timeline({ scrollTrigger: { trigger: ".looks ul", start: "top 45%", end: "top 25%", scrub: 0.5 } })
+      .to(root.current, { backgroundColor: "#ffe9da", ease: "none", duration: 1 }, 0)
+      .to(".name-sky", { yPercent: -100, duration: 0.6 }, 0.3)
+      .to(".name-orange", { yPercent: -100, duration: 0.6 }, 0.3);
   });
 
   return (

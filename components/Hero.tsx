@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { asset } from "@/lib/asset";
+import { Device, Screen } from "./Device";
+import { Sky } from "./Sky";
 import { TRADES, type Trade } from "@/lib/trades";
 import { gsap, SplitText, useMotion } from "@/lib/motion";
 
@@ -66,6 +67,7 @@ export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => vo
   return (
     <section className="hero" ref={root} onPointerMove={lean}>
       <div className="sun" aria-hidden="true" />
+      <Sky birds />
       <Skyline className="far-town" seed={1} />
       <Skyline className="near-town" seed={4} />
 
@@ -90,27 +92,29 @@ export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => vo
             <path d="M20 540C140 560 90 420 200 410S330 510 420 430 380 230 480 200 560 130 580 60" />
             {[[20, 540], [200, 410], [420, 430], [480, 200], [580, 60]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="11" />)}
           </svg>
-          {[["rep-start", "left"], ["rep-order", "right"]].map(([id, side]) => (
+          {([["start", "left", "ios"], ["payment", "right", "ios"]] as const).map(([id, side, os]) => (
             <div key={side} className={`slot ${side} spread-${side}`}>
               <div className={`fly-${side}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="bob" src={asset(`/shots/${id}.webp`)} width={370} height={772} alt="" />
+                <div className="bob"><Device os={os}><Screen shot={id} alt="" /></Device></div>
               </div>
             </div>
           ))}
           <div className="slot mid spread-mid">
             <div className="fly-mid">
-              <div className="bob stack">
-                {CYCLE.map((id, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={id} className={i === at ? "on" : i === (at + CYCLE.length - 1) % CYCLE.length ? "was" : ""} src={asset(`/shots/rep-${id}.webp`)} width={370} height={772} alt={i === at ? "Design preview of the field app" : ""} />
-                ))}
+              <div className="bob">
+                <Device os="droid">
+                  <div className="stack">
+                    {CYCLE.map((id, i) => (
+                      <Screen key={id} shot={id} className={i === at ? "on" : i === (at + CYCLE.length - 1) % CYCLE.length ? "was" : ""} alt={i === at ? "Design preview of the field app" : ""} />
+                    ))}
+                  </div>
+                </Device>
               </div>
             </div>
           </div>
           {["Checked in at Sana Traders", "Order Rs 7,560 sent", "Payment Rs 12,500 recorded"].map((t, i) => <span key={t} className={`toast t${i}`} aria-hidden="true">{t}</span>)}
         </div>
-        <figcaption>Design preview</figcaption>
+        <figcaption>Design preview. iPhone is coming</figcaption>
       </figure>
     </section>
   );

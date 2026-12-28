@@ -1,14 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import { asset } from "@/lib/asset";
+import { Device, Screen } from "./Device";
 import { gsap, useMotion } from "@/lib/motion";
 
 // Pictures of our designs, all with invented data. None of this is a released product.
 const FIELD = [
   ["start", "Start the day", "Start your day screen with location checks"],
   ["home", "See the next stop", "Home screen with two of five visits done"],
-  ["travel", "Follow the route", "Route map with the next stop"],
+  ["travel", "Follow the route", "Google Maps directions to the next shop, in the Android test build"],
   ["visit", "Do the job", "Visit screen with photo, order, payment and report"],
   ["order", "Take an order", "New order screen with quantities"],
   ["payment", "Record money", "Payment screen with the amount and receipt number"],
@@ -25,7 +25,7 @@ export function Screens() {
     const mid = (cards.length - 1) / 2;
 
     mm.add("(min-width: 62rem)", () => {
-      const step = () => Math.min(170, (window.innerWidth - 320) / 6);
+      const step = () => Math.min(200, (window.innerWidth - 380) / 6);
       gsap.fromTo(cards, { x: 0, y: (i) => i * -4, rotation: 0, scale: 0.9 }, {
         x: (i) => (i - mid) * step(), y: (i) => (i - mid) ** 2 * 11, rotation: (i) => (i - mid) * 6, scale: 1, ease: "power1.inOut",
         scrollTrigger: { trigger: ".deck", start: "top 85%", end: "center 45%", scrub: 0.6, invalidateOnRefresh: true },
@@ -48,10 +48,9 @@ export function Screens() {
         <p>For the person doing the visits. Scroll to open the set.</p>
       </div>
       <ul className="deck">
-        {FIELD.map(([id, title, alt]) => (
+        {FIELD.map(([id, title, alt], i) => (
           <li key={id} tabIndex={0}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/shots/rep-${id}.webp`)} width={370} height={772} alt={alt} />
+            <div className="lift"><Device os={i % 2 ? "droid" : "ios"}><Screen shot={id} alt={alt} /></Device></div>
             <p>{title}</p>
           </li>
         ))}
