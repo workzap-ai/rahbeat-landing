@@ -18,5 +18,4 @@ export const TRADES: Trade[] = [
     modules: { photo: true, order: false, payment: true } },
 ];
 
-export const MODULES: [Module, string][] = [["photo", "Photos"], ["order", "Orders"], ["payment", "Payments"]];
 export const rs = (n: number) => `Rs ${n.toLocaleString("en-US")}`;

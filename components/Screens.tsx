@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { asset } from "@/lib/asset";
 
 // Pictures of our designs, all with invented data. None of this is a released product.
@@ -20,23 +17,21 @@ const OWNER = [
   ["ok", "Approve from anywhere", "Orders and visits waiting for approval"],
 ];
 
-/** An endless row that glides by itself. It stops on hover, on focus and with the Pause button. */
+/** An endless row that glides by itself. */
 function Strip({ kind, shots, width, height, label, reverse }: { kind: string; shots: string[][]; width: number; height: number; label: string; reverse?: boolean }) {
-  const [paused, setPaused] = useState(false);
   // each half has to be wider than a desktop screen, so short sets are repeated
   const half = shots.length < 6 ? [...shots, ...shots] : shots;
   return (
-    <div className={`marquee${paused ? " paused" : ""}${reverse ? " reverse" : ""}`}>
+    <div className={`marquee${reverse ? " reverse" : ""}`}>
       <ul aria-label={label}>
         {[...half, ...half].map(([id, title, alt], i) => (
-          <li key={i} className={i >= shots.length ? "copy" : ""} aria-hidden={i >= shots.length}>
+          <li key={i} aria-hidden={i >= shots.length}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset(`/shots/${kind}-${id}.webp`)} width={width} height={height} alt={i < shots.length ? alt : ""} loading="lazy" />
             <p>{title}</p>
           </li>
         ))}
       </ul>
-      <button type="button" className="pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>
     </div>
   );
 }
@@ -57,7 +52,9 @@ export function Screens() {
       <section className="shots" aria-labelledby="web-h">
         <div className="head"><Tag /><h2 id="web-h">Live tracking on the web</h2><p>The owner’s website shows the whole team on one map.</p></div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="web" src={asset("/shots/web-live.webp")} width={1420} height={1030} alt="Owner website overview with a live map, a card for each person and the day’s visits, orders and payments" loading="lazy" />
+        <div className="web">
+          <img src={asset("/shots/web-live.webp")} width={1420} height={1030} alt="Owner website overview with a live map, a card for each person and the day’s visits, orders and payments" loading="lazy" />
+        </div>
       </section>
     </>
   );
