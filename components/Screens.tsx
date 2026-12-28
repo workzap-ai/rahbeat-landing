@@ -47,15 +47,15 @@ export function Screens() {
   return (
     <>
       <section className="shots" aria-labelledby="field-h">
-        <div className="head"><Tag /><h2 id="field-h">The app in the field.</h2><p>For the person doing the visits.</p></div>
+        <div className="head"><Tag /><h2 id="field-h">The app in the field</h2><p>For the person doing the visits.</p></div>
         <Strip kind="rep" shots={FIELD} width={370} height={772} label="Field app screens" />
       </section>
       <section className="shots" aria-labelledby="owner-h">
-        <div className="head"><Tag /><h2 id="owner-h">A separate app for the owner.</h2><p>For owners and managers: the team, the map and what is waiting.</p></div>
+        <div className="head"><Tag /><h2 id="owner-h">A separate app for the owner</h2><p>For owners and managers: the team, the map and what is waiting.</p></div>
         <Strip reverse kind="own" shots={OWNER} width={585} height={1266} label="Owner app screens" />
       </section>
       <section className="shots" aria-labelledby="web-h">
-        <div className="head"><Tag /><h2 id="web-h">Live tracking on the web.</h2><p>The owner’s website shows the whole team on one map.</p></div>
+        <div className="head"><Tag /><h2 id="web-h">Live tracking on the web</h2><p>The owner’s website shows the whole team on one map.</p></div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="web" src={asset("/shots/web-live.webp")} width={1420} height={1030} alt="Owner website overview with a live map, a card for each person and the day’s visits, orders and payments" loading="lazy" />
       </section>

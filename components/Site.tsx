@@ -5,6 +5,8 @@ import { MODULES, TRADES, rs, type Module, type Trade } from "@/lib/trades";
 import { DemoForm } from "./DemoForm";
 import { Rahbeat, Workzap } from "./Logo";
 import { Screens } from "./Screens";
+import { HeroArt } from "./Hero";
+import { useMotion } from "@/lib/motion";
 
 type Step = { kind: "in" | Module | "report"; title: string; hint: string; button: string; log: string };
 type Entry = { time: string; text: string; place: string };
@@ -49,6 +51,7 @@ export function Site() {
   const [log, setLog] = useState<Entry[]>([]);
 
   const [auto, setAuto] = useState(true);
+  const motion = useMotion();
   const [seen, setSeen] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -70,13 +73,12 @@ export function Site() {
 
   // the day plays itself while it is on screen, until the visitor takes over
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false);
     const seer = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
     seer.observe(stage.current!);
     return () => seer.disconnect();
   }, []);
   useEffect(() => {
-    if (!auto || !seen) return;
+    if (!auto || !seen || !motion.moving) return;
     const t = setTimeout(act, finished ? 4000 : 1600);
     return () => clearTimeout(t);
   });
@@ -86,6 +88,7 @@ export function Site() {
   return (
     <>
       <a className="skip" href="#try">Skip to the demo</a>
+      <div className="progress" aria-hidden="true" />
       <header className="nav">
         <a href="#top" aria-label="Rahbeat by Workzap, top of page"><Rahbeat /></a>
         <a className="btn" href="#demo">Get a demo</a>
@@ -93,19 +96,30 @@ export function Site() {
 
       <main id="top">
         <section className="hero">
-          <h1>Every visit,<br />on record.</h1>
-          <p className="lead">Rahbeat is being built for any business with a team in the field: an app for the person visiting, an app for the owner, and a website with live tracking.</p>
-          <div className="pick" role="group" aria-label="What does your team do?">
-            <p>What does your team do?</p>
-            <div>
-              {TRADES.map((t) => <button type="button" key={t.id} aria-pressed={t.id === trade.id} onClick={() => pick(t)}>{t.label}</button>)}
+          <div className="pitch">
+            <h1><span>Every visit,</span><span>on record</span></h1>
+            <p className="lead">Rahbeat is being built for any business with a team in the field: an app for the person visiting, an app for the owner, and a website with live tracking</p>
+            <div className="pick" role="group" aria-label="What does your team do?">
+              <p>What does your team do?</p>
+              <div>
+                {TRADES.map((t) => <button type="button" key={t.id} aria-pressed={t.id === trade.id} onClick={() => pick(t)}>{t.label}</button>)}
+              </div>
+            </div>
+            <div className="cta">
+              <a className="btn" href="#try">Watch a day</a>
+              {motion.reduced && (
+                <button type="button" className="pause" aria-pressed={motion.moving} onClick={() => { motion.set(!motion.moving); setAuto(!motion.moving); }}>
+                  {motion.moving ? "Turn animation off" : "Turn animation on"}
+                </button>
+              )}
             </div>
           </div>
+          <HeroArt moving={motion.moving} />
         </section>
 
         <section className="try" id="try" aria-labelledby="try-h">
           <div className="head">
-            <h2 id="try-h">Run a {trade.person.toLowerCase()}’s day.</h2>
+            <h2 id="try-h">Run a {trade.person.toLowerCase()}’s day</h2>
             <p>Watch it play, or tap the dark button yourself. Switch parts off and the day gets shorter.</p>
             <div className="parts" role="group" aria-label="Parts switched on">
               {MODULES.map(([id, label]) => (
@@ -116,9 +130,9 @@ export function Site() {
             </div>
           </div>
 
-          <div className="stage" ref={stage}>
+          <div className="stage" ref={stage} data-trade={trade.id}>
             {log.length > 0 && <span className="packet" key={log.length} aria-hidden="true">{log[0].text}</span>}
-            <div className="phone">
+            <div className="phone" key={`p-${trade.id}`}>
               <div className="screen">
                 <p className="hi"><span>{trade.person}</span><b>{finished ? "Day done" : "Today"}</b></p>
                 <Gauge done={Math.min(at.stop, trade.stops.length)} of={trade.stops.length} />
@@ -157,14 +171,14 @@ export function Site() {
               </ul>
             </div>
           </div>
-          <button type="button" className="pause" aria-pressed={!auto} onClick={() => setAuto(!auto)}>{auto ? "Pause the day" : "Play the day"}</button>
+          <button type="button" className="pause" onClick={() => { if (!motion.moving) { motion.set(true); setAuto(true); } else setAuto(!auto); }}>{auto && motion.moving ? "Pause the day" : "Play the day"}</button>
         </section>
 
         <Screens />
 
         <section className="ask" id="demo" aria-labelledby="ask-h">
           <div>
-            <h2 id="ask-h">Tell us how your team works.</h2>
+            <h2 id="ask-h">Tell us how your team works</h2>
             <p>Ask for a walk through, or get support. English and Urdu.</p>
           </div>
           <DemoForm />
