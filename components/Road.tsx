@@ -33,28 +33,17 @@ function Shop({ name }: { name: string }) {
   );
 }
 
-/** A rep on a bike, seen from the side. Original drawing. */
-function Rider() {
-  const wheel = (cx: number) => (
-    <g>
-      <circle className="tyre" cx={cx} cy="112" r="27" />
-      <g className="spokes">
-        <circle cx={cx} cy="112" r="24" fill="none" stroke="none" />
-        <path d={`M${cx - 24} 112h48M${cx} 88v48M${cx - 17} 95l34 34M${cx + 17} 95l-34 34`} />
-      </g>
-    </g>
-  );
+/** The truck from the app's own home screen, with turning hubs drawn over its wheels. */
+function Truck() {
   return (
-    <svg className="rider-bike" viewBox="0 0 200 145" aria-hidden="true">
-      {wheel(40)}{wheel(160)}
-      <path className="frame" d="M40 112L76 78h50l34 34M76 78l20 34h-56M96 112l30-34-8-22h16" />
-      <rect className="crate" x="18" y="40" width="50" height="40" rx="8" />
-      <circle className="crate-dot" cx="43" cy="60" r="8" />
-      <path className="leg" d="M84 74l34 10-10 28" />
-      <path className="torso" d="M84 72c2-22 12-34 28-34" />
-      <path className="arm" d="M104 48l26 12" />
-      <circle className="head-dot" cx="120" cy="22" r="14" />
-      <path className="cap-hat" d="M106 20a14 14 0 0 1 28 0h10" />
+    <svg className="truck" viewBox="0 0 760 393" aria-hidden="true">
+      <image href={asset("/truck.webp")} width="760" height="393" />
+      {[147, 601].map((cx) => (
+        <g className="spokes" key={cx}>
+          <circle cx={cx} cy="335" r="30" />
+          {[0, 72, 144, 216, 288].map((d) => <rect key={d} x={cx - 4} y="309" width="8" height="18" rx="4" transform={`rotate(${d} ${cx} 335)`} />)}
+        </g>
+      ))}
     </svg>
   );
 }
@@ -144,7 +133,7 @@ export function Road() {
       </ol>
 
       <div className="ground" aria-hidden="true"><div className="lane" /></div>
-      <Rider />
+      <Truck />
       <ol className="rail" aria-hidden="true">
         {STOPS.map((s, i) => <li key={s.time} className={i <= at ? "on" : ""}>{s.time}</li>)}
       </ol>

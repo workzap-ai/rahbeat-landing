@@ -130,17 +130,10 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.75rem); }
 .pin { position: absolute; z-index: 1; right: -.5rem; top: -.5rem; width: 2.2rem; height: 2.2rem; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--blue); border: .55rem solid var(--paper); box-shadow: var(--shadow); }
 .ground { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 4.5rem; background: #25395f; border-top: .5rem solid #86a9e0; }
 .lane { position: absolute; left: 0; right: 0; top: 35%; height: .35rem; background: repeating-linear-gradient(90deg, var(--paper) 0 3rem, transparent 3rem 6rem); }
-.rider-bike { position: absolute; z-index: 4; left: 3vw; bottom: 1.6rem; width: clamp(6rem, 13vw, 12rem); animation: jolt .45s ease-in-out infinite alternate; }
-@keyframes jolt { to { translate: 0 -.2rem; } }
-.rider-bike * { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.rider-bike .tyre { fill: var(--paper); }
-.rider-bike .spokes path { stroke-width: 2.5; }
-.rider-bike .frame { stroke: var(--blue); }
-.rider-bike .crate { fill: var(--blue); stroke: var(--paper); stroke-width: 3; }
-.rider-bike .crate-dot { fill: var(--sky); stroke: none; }
-.rider-bike .torso { stroke-width: 16; stroke: #1d4ed8; }
-.rider-bike .head-dot { fill: #e9b98f; stroke: none; }
-.rider-bike .cap-hat { fill: var(--blue); stroke: var(--blue); stroke-width: 5; }
+.truck { position: absolute; z-index: 4; left: 2vw; bottom: 1.6rem; width: clamp(9.5rem, 21vw, 19rem); animation: jolt .45s ease-in-out infinite alternate; }
+@keyframes jolt { to { translate: 0 -.15rem; } }
+.truck .spokes circle { fill: none; }
+.truck .spokes rect { fill: #5b6b88; }
 .rail { position: absolute; z-index: 5; left: 50%; translate: -50% 0; bottom: .35rem; display: flex; gap: .35rem; list-style: none; font-size: .7rem; font-variant-numeric: tabular-nums; }
 .rail li { padding: .1rem .5rem; border-radius: 99px; background: rgb(255 255 255 / .2); color: var(--paper); transition: background-color .3s, color .3s; }
 .rail li.on { background: var(--paper); color: var(--ink); }
