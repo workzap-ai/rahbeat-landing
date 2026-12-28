@@ -47,7 +47,7 @@ export function Screens() {
       <section className="shots" aria-labelledby="web-h">
         <div className="head"><Tag /><h2 id="web-h">Live tracking on the web.</h2><p>The owner’s website shows the whole team on one map.</p></div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="web" src={asset("/shots/web-live.webp")} width={1439} height={898} alt="Owner website with a live map of the team, alerts and a card for each person" loading="lazy" />
+        <img className="web" src={asset("/shots/web-live.webp")} width={1420} height={1030} alt="Owner website overview with a live map, a card for each person and the day’s visits, orders and payments" loading="lazy" />
       </section>
     </>
   );
