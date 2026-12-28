@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MODULES, TRADES, rs, type Module, type Trade } from "@/lib/trades";
 import { DemoForm } from "./DemoForm";
 import { Rahbeat, Workzap } from "./Logo";
+import { Screens } from "./Screens";
 
 type Step = { kind: "in" | Module | "report"; title: string; hint: string; button: string; log: string };
 type Entry = { time: string; text: string; place: string };
@@ -63,7 +64,7 @@ export function Site() {
       <main id="top">
         <section className="hero">
           <h1>Every visit,<br />on record.</h1>
-          <p className="lead">Rahbeat is the app for teams that work at other people’s doors. They check in, do the job and leave a clear record.</p>
+          <p className="lead">Rahbeat is being built for any business with a team in the field: an app for the person visiting, an app for the owner, and a website with live tracking.</p>
           <div className="pick" role="group" aria-label="What does your team do?">
             <p>What does your team do?</p>
             <div>
@@ -122,6 +123,8 @@ export function Site() {
           </div>
         </section>
 
+        <Screens />
+
         <section className="ask" id="demo" aria-labelledby="ask-h">
           <div>
             <h2 id="ask-h">Tell us how your team works.</h2>
@@ -134,7 +137,7 @@ export function Site() {
       <footer>
         <a href="https://workzap.ai" aria-label="Workzap website"><Workzap /></a>
         <a href="#demo">Support</a>
-        <p>Rahbeat is a Workzap product and is still being built. The app is on Android first; iPhone is coming. The office board, the setup for different trades and this new look are in design. All names and figures here are invented.</p>
+        <p>Rahbeat is a Workzap product and is still being built. It is not on any app store yet, and there is no iPhone app. The screens here are design previews, and every name and figure in them is invented.</p>
       </footer>
     </>
   );
