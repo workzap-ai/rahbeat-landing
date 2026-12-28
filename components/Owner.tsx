@@ -5,9 +5,8 @@ import { asset } from "@/lib/asset";
 import { gsap, useMotion } from "@/lib/motion";
 
 const PHONES = [
+  ["signin", "Sign in", "Owner app sign-in screen"],
   ["today", "Today at a glance", "Owner home screen with visits done, orders and money collected"],
-  ["map", "Where the team is", "Map with each person and their route"],
-  ["person", "Replay a day", "One person’s route with stops and times"],
   ["ok", "Approve from anywhere", "Orders and visits waiting for approval"],
 ];
 const PINGS = ["4 people on the road", "Order waiting for approval", "Visit checked in"];
@@ -25,7 +24,7 @@ export function Owner() {
   return (
     <section className="owner" ref={root} aria-labelledby="owner-h">
       <div className="head">
-        <span className="tag">Design preview</span>
+        <span className="tag">Sample data</span>
         <h2 id="owner-h">The owner sees it live</h2>
         <p>A website with the whole team on one map, and a separate app for the phone.</p>
       </div>

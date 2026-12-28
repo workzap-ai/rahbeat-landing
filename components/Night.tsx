@@ -38,7 +38,7 @@ export function Night() {
       <footer>
         <a href="https://workzap.ai" aria-label="Workzap website"><Workzap /></a>
         <a href="#demo">Support</a>
-        <p>Rahbeat is a Workzap product and is still being built. It is not on any app store yet, and there is no iPhone app. Screens marked design preview are designs; the two-looks and Travel screens come from the Android test build, with maps by Google. Every name and figure on this page is invented.</p>
+        <p>Rahbeat is a Workzap product and is still being built. It is not on any app store yet, and there is no iPhone app. Screens are the app’s own, shown with sample data. Travel comes from the Android test build, with maps by Google. Every name and figure on this page is invented.</p>
       </footer>
     </div>
   );

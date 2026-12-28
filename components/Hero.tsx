@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Device, Screen } from "./Device";
 import { Sky } from "./Sky";
-import { TRADES, type Trade } from "@/lib/trades";
 import { gsap, SplitText, useMotion } from "@/lib/motion";
 
-const CYCLE = ["home", "travel", "visit", "order", "payment"];
+const CYCLE = ["home", "travel", "visit", "order", "cheque"];
 
 /** A row of simple rooftops with windows. Drawn here, not copied from anywhere. */
 export function Skyline({ className, seed = 0 }: { className: string; seed?: number }) {
@@ -25,7 +24,7 @@ export function Skyline({ className, seed = 0 }: { className: string; seed?: num
   );
 }
 
-export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => void }) {
+export function Hero() {
   const root = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
   useEffect(() => {
@@ -43,7 +42,7 @@ export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => vo
       .from(".fly-left", { x: 220, y: 200, z: -700, rotationY: 80, autoAlpha: 0, duration: 1.4 }, 0.35)
       .from(".fly-right", { x: -220, y: 200, z: -700, rotationY: -80, autoAlpha: 0, duration: 1.4 }, 0.45)
       .from(".trail path", { drawSVG: 0, duration: 1.8, ease: "power2.inOut" }, 0.4)
-      .from(".trail circle", { scale: 0, transformOrigin: "50% 50%", ease: "back.out(3)", duration: 0.5, stagger: 0.25 }, 0.7)
+      .from(".trail .pin-dot", { scale: 0, transformOrigin: "50% 50%", ease: "back.out(3)", duration: 0.5, stagger: 0.25 }, 0.7)
       .from(".sun", { yPercent: 160, duration: 2, ease: "power3.out" }, 0);
 
     // leaving the first screen: the phones open up and the town slides at different speeds
@@ -77,25 +76,15 @@ export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => vo
           <span className="line" aria-hidden="true">on record</span>
         </h1>
         <p className="lead">Rahbeat is being built for any business with a team in the field: an app for the person visiting, an app for the owner, and a website with live tracking</p>
-        <div className="pick" role="group" aria-label="What does your team do?">
-          <p>What does your team do?</p>
-          <div>
-            {TRADES.map((t) => <button type="button" key={t.id} aria-pressed={t.id === trade.id} onClick={() => onPick(t)}>{t.label}</button>)}
-          </div>
-        </div>
         <div className="cta"><a className="btn" href="#road">Ride the day</a></div>
       </div>
 
       <figure className="art">
         <div className="lean">
-          <svg className="trail" viewBox="0 0 600 600" aria-hidden="true">
-            <path d="M20 540C140 560 90 420 200 410S330 510 420 430 380 230 480 200 560 130 580 60" />
-            {[[20, 540], [200, 410], [420, 430], [480, 200], [580, 60]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="11" />)}
-          </svg>
-          {([["start", "left", "ios"], ["payment", "right", "ios"]] as const).map(([id, side, os]) => (
+          {([["payment", "left"], ["or-home", "right"]] as const).map(([id, side]) => (
             <div key={side} className={`slot ${side} spread-${side}`}>
               <div className={`fly-${side}`}>
-                <div className="bob"><Device os={os}><Screen shot={id} alt="" /></Device></div>
+                <div className="bob"><Device os="ios"><Screen shot={id} alt="" /></Device></div>
               </div>
             </div>
           ))}
@@ -105,7 +94,7 @@ export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => vo
                 <Device os="droid">
                   <div className="stack">
                     {CYCLE.map((id, i) => (
-                      <Screen key={id} shot={id} className={i === at ? "on" : i === (at + CYCLE.length - 1) % CYCLE.length ? "was" : ""} alt={i === at ? "Design preview of the field app" : ""} />
+                      <Screen key={id} shot={id} className={i === at ? "on" : i === (at + CYCLE.length - 1) % CYCLE.length ? "was" : ""} alt={i === at ? "Screens of the field app" : ""} />
                     ))}
                   </div>
                 </Device>
@@ -114,7 +103,12 @@ export function Hero({ trade, onPick }: { trade: Trade; onPick: (t: Trade) => vo
           </div>
           {["Checked in at Sana Traders", "Order Rs 7,560 sent", "Payment Rs 12,500 recorded"].map((t, i) => <span key={t} className={`toast t${i}`} aria-hidden="true">{t}</span>)}
         </div>
-        <figcaption>Design preview. iPhone is coming</figcaption>
+        <svg className="trail" viewBox="0 0 600 80" aria-hidden="true">
+          <path id="beat" d="M16 56C70 8 150 8 214 46S340 92 404 42 520 4 584 26" />
+          {[[16, 56], [214, 46], [404, 42], [584, 26]].map(([x, y]) => <circle key={x} className="pin-dot" cx={x} cy={y} r="9" />)}
+          <circle className="runner" r="7"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite"><mpath href="#beat" /></animateMotion></circle>
+        </svg>
+        <figcaption>Android in the middle. iPhone app coming</figcaption>
       </figure>
     </section>
   );

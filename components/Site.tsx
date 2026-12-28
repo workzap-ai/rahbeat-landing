@@ -1,21 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { TRADES } from "@/lib/trades";
+import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useMotion } from "@/lib/motion";
 import { Hero } from "./Hero";
 import { Looks } from "./Looks";
+import { Moments } from "./Moments";
 import { Rahbeat } from "./Logo";
 import { Night } from "./Night";
+import { Opening } from "./Opening";
 import { Owner } from "./Owner";
 import { Road, STOPS } from "./Road";
-import { Screens } from "./Screens";
-import { TryDay } from "./TryDay";
 
 const JOBS = ["Check in", "Take a photo", "Take the order", "Record the payment", "Send the report"];
 
 export function Site() {
-  const [trade, setTrade] = useState(TRADES[0]);
   const root = useRef<HTMLDivElement>(null);
 
   useMotion(root, () => {
@@ -56,7 +54,7 @@ export function Site() {
         const y = s.scroll();
         const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
         if (!ride) return;
-        clock.textContent = y < ride.start ? hm(Math.floor(480 + (y / ride.start) * 260))
+        clock.textContent = y < ride.start ? hm(Math.floor(480 + (y / ride.start) * 60))
           : y <= ride.end ? STOPS[Math.round(ride.progress * (STOPS.length - 1))].time
           : hm(Math.floor(1065 + ((y - ride.end) / Math.max(1, s.end - ride.end)) * 15));
         gsap.set(".clock i", { rotation: s.progress * 720 });
@@ -95,15 +93,15 @@ export function Site() {
       </header>
 
       <main id="top">
-        <Hero trade={trade} onPick={setTrade} />
+        <Hero />
         <div className="ticker" aria-hidden="true">
           <ul>{[0, 1, 2, 3].flatMap((n) => JOBS.map((j) => <li key={n + j}>{j}</li>))}</ul>
         </div>
+        <Opening />
         <Road />
+        <Moments />
         <Looks />
         <Owner />
-        <TryDay key={trade.id} trade={trade} />
-        <Screens />
         <Night />
       </main>
     </div>

@@ -11,12 +11,14 @@ import { Skyline } from "./Hero";
 
 // One visit, then the end of the day. Times and figures match the design screens, all invented.
 export const STOPS = [
-  { time: "12:20", shot: "travel", sign: "On the way", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "8 min to go", visits: 2, order: 0, paid: 0 },
+  { time: "09:00", shot: "start", sign: "Depot", title: "Start the day", text: "One first check-in marks attendance and starts location sharing for the day.", toast: "Day started", visits: 0, order: 0, paid: 0 },
+  { time: "12:20", shot: "travel", sign: "On the way", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
   { time: "12:31", shot: "home", sign: "Front door", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
   { time: "12:34", shot: "visit", sign: "Shelf", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
   { time: "12:40", shot: "order", sign: "Counter", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
-  { time: "12:47", shot: "payment", sign: "Cash desk", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment Rs 12,500 recorded", visits: 2, order: 7560, paid: 12500 },
-  { time: "17:45", shot: "endday", sign: "Depot", title: "Close the day", text: "Visits, orders and money in one summary for the owner.", toast: "Day ended", visits: 5, order: 92300, paid: 55000 },
+  { time: "12:47", shot: "paid", sign: "Cash desk", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment saved", visits: 2, order: 7560, paid: 50000 },
+  { time: "12:52", shot: "done", sign: "Next shop", title: "Visit done", text: "The truck moves on and the next stop is ready.", toast: "Visit done", visits: 3, order: 7560, paid: 50000 },
+  { time: "17:45", shot: "ended", sign: "Depot", title: "Close the day", text: "Visits, orders and money in one summary for the owner.", toast: "Day ended", visits: 6, order: 92300, paid: 92500 },
 ];
 
 function Shop({ name }: { name: string }) {
@@ -33,17 +35,6 @@ function Shop({ name }: { name: string }) {
       <rect className="door" x="160" y="130" width="62" height="90" rx="8" />
       <circle className="knob" cx="210" cy="178" r="4" />
     </svg>
-  );
-}
-
-/** What happens at a stop: a camera flash, parcels leaving, coins coming in, confetti at the end. */
-function Effect({ shot }: { shot: string }) {
-  const kind = ({ visit: "flash", order: "parcels", payment: "coins", endday: "confetti" } as Record<string, string>)[shot];
-  if (!kind) return null;
-  return (
-    <span className={`fx ${kind}`} aria-hidden="true">
-      {Array.from({ length: kind === "flash" ? 1 : kind === "confetti" ? 26 : 5 }, (_, i) => <i key={i} style={{ "--i": i, "--x": `${(i * 61.8) % 100}%` } as React.CSSProperties} />)}
-    </span>
   );
 }
 
@@ -120,7 +111,7 @@ export function Road() {
       <div className="road-top">
         <div>
           <h2 id="road-h">Follow one day</h2>
-          <p>One visit, then the end of the day. Keep scrolling</p>
+          <p>Start, visit, money, end of day. Keep scrolling</p>
         </div>
         <dl className="hud">
           <div><dt>Visits</dt><dd><Count to={now.visits} show={String} /></dd></div>
@@ -130,7 +121,7 @@ export function Road() {
       </div>
 
       <ol className="track">
-        {STOPS.map((s, i) => (
+        {STOPS.map((s) => (
           <li className="stop" key={s.time}>
             <div className="info">
               <time>{s.time}</time>
@@ -138,10 +129,9 @@ export function Road() {
               <p>{s.text}</p>
             </div>
             <div className="shot">
-              <Device os={i % 2 ? "ios" : "droid"}><Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `Design preview: ${s.title}`} /></Device>
+              <Device os="droid"><Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `The app’s screen: ${s.title}`} /></Device>
               <span className="said">{s.toast}</span>
-              <span className="os">{i % 2 ? "iPhone, coming" : "Android"}</span>
-              <Effect shot={s.shot} />
+              {s.shot === "visit" && <span className="fx flash" aria-hidden="true"><i /></span>}
             </div>
             <div className="place">
               <span className="pin" aria-hidden="true" />

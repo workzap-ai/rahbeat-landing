@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import { asset } from "@/lib/asset";
+import { Device } from "./Device";
 import { gsap, useMotion } from "@/lib/motion";
 
-// Screenshots of the Android test build with demo data, the same four screens in both themes.
-const SCREENS = [["home", "Home"], ["visits", "Visits"], ["orders", "Orders"], ["payments", "Payments"]];
+// Four of the app’s own screens in both themes, filled with sample data.
+const SCREENS = [["home", "Home"], ["visit", "Place visit"], ["order", "New order"], ["cheque", "Payment by cheque"]];
 
 /** Each phone wipes from Soft sky to Orange as you scroll. No switch: scrolling does it. */
 export function Looks() {
@@ -16,6 +17,7 @@ export function Looks() {
     gsap.utils.toArray<HTMLElement>(".looks li").forEach((li, i) => {
       gsap.fromTo(li.querySelector(".warm"), { clipPath: "polygon(0% 0%, 0% 0%, -45% 100%, -45% 100%)" },
         { clipPath: "polygon(0% 0%, 145% 0%, 100% 100%, -45% 100%)", ease: "none", scrollTrigger: { trigger: li, start: () => `top ${62 - i * 4}%`, end: () => `top ${22 - i * 4}%`, scrub: 0.5 } });
+      gsap.to(li.querySelector(".status"), { backgroundColor: "#ffffff", ease: "none", scrollTrigger: { trigger: li, start: () => `top ${50 - i * 4}%`, end: () => `top ${34 - i * 4}%`, scrub: 0.5 } });
     });
     gsap.timeline({ scrollTrigger: { trigger: ".looks ul", start: "top 45%", end: "top 25%", scrub: 0.5 } })
       .to(root.current, { backgroundColor: "#ffe9da", ease: "none", duration: 1 }, 0)
@@ -26,19 +28,21 @@ export function Looks() {
   return (
     <section className="looks" ref={root} aria-labelledby="looks-h">
       <div className="head">
-        <span className="tag">Android test build, demo data</span>
+        <span className="tag">Sample data</span>
         <h2 id="looks-h">One app, two looks</h2>
         <p className="names" aria-label="Soft sky and Orange"><span className="name-sky" aria-hidden="true">Soft sky</span><span className="name-orange" aria-hidden="true">Orange</span></p>
       </div>
       <ul>
-        {SCREENS.map(([id, title]) => (
+        {SCREENS.map(([id, title], i) => (
           <li key={id}>
-            <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(`/shots/sky-${id}.webp`)} width={432} height={768} alt={`${title} screen in the Soft sky theme`} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="warm" src={asset(`/shots/orange-${id}.webp`)} width={432} height={768} alt={`${title} screen in the Orange theme`} />
-            </div>
+            <Device os={i % 2 ? "ios" : "droid"}>
+              <span className="wipe">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset(`/shots/scr-${id}.webp`)} width={540} height={1143} alt={`${title} screen in the Soft sky theme`} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="warm" src={asset(`/shots/or-${id}.webp`)} width={540} height={1143} alt={`${title} screen in the Orange theme`} />
+              </span>
+            </Device>
             <p>{title}</p>
           </li>
         ))}
