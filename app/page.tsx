@@ -13,7 +13,7 @@ export default function Page() {
         <a href="#top" aria-label="Rahbeat by Workzap, top of page"><Rahbeat /></a>
         <nav aria-label="Page">
           <a className="nav-link" href="#try">Try it</a>
-          <a className="btn btn-green" href="#demo">Get a demo</a>
+          <a className="btn btn-yellow" href="#demo">Get a demo</a>
         </nav>
       </header>
       <main>

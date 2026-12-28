@@ -3,12 +3,11 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { MOVING, STEPS } from "@/lib/steps";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** How each new screen arrives; used in turn so no two changes in a row look alike. */
 const ENTER: gsap.TweenVars[] = [
@@ -19,8 +18,8 @@ const ENTER: gsap.TweenVars[] = [
 ];
 
 /**
- * One big screen. Giant words stand around it; scrolling pulls them away, the phone takes
- * the middle and every screen of the app plays inside it.
+ * One phone that stays put while the day plays inside it. The words sit beside the phone
+ * (above it on small screens), never over it.
  * Without motion the screen is a swipeable strip of the same screens.
  */
 export function Hero() {
@@ -39,11 +38,9 @@ export function Hero() {
         const caps = gsap.utils.toArray<HTMLElement>(".cap", el);
         const last = shots.length - 1;
 
-        const split = SplitText.create(".giant", { type: "words", mask: "words" });
         gsap.timeline({ defaults: { ease: "expo.out" } })
-          .from(split.words, { yPercent: 120, duration: 1.1, stagger: 0.08 })
-          .from(".rise", { yPercent: 60, rotateX: 35, autoAlpha: 0, duration: 1.3 }, 0.1)
-          .from(".hero-foot > *", { y: 30, autoAlpha: 0, duration: 0.8 }, 0.5);
+          .from(".intro > *", { y: 32, autoAlpha: 0, duration: 0.9, stagger: 0.08 })
+          .from(".rise", { y: 60, autoAlpha: 0, duration: 1.1 }, 0.1);
 
         gsap.set(shots.slice(1), { autoAlpha: 0 });
         gsap.set(caps, { autoAlpha: 0, y: 24 });
@@ -60,13 +57,10 @@ export function Hero() {
             },
           },
         });
-        // first stretch: the words leave and the phone straightens
-        tl.to(".giant-a", { xPercent: -110, duration: 0.8 }, 0)
-          .to(".giant-b", { xPercent: 110, duration: 0.8 }, 0)
-          .fromTo(".hero-foot", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 40, duration: 0.3 }, 0)
-          .fromTo(".device", { rotateY: -22, rotateX: 8, scale: 0.9 }, { rotateY: 0, rotateX: 0, scale: 1, duration: 0.8 }, 0)
-          .to(caps[0], { autoAlpha: 1, y: 0, duration: 0.3 }, 0.6)
-          .fromTo(".os", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.6);
+        // first stretch: the headline makes room for the first caption and the phone straightens
+        tl.fromTo(".intro", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -32, duration: 0.3 }, 0.1)
+          .fromTo(".device", { rotateY: -14, rotateX: 4 }, { rotateY: 0, rotateX: 0, duration: 0.8 }, 0)
+          .to(caps[0], { autoAlpha: 1, y: 0, duration: 0.3 }, 0.45);
 
         for (let i = 1; i <= last; i++) {
           const at = i;
@@ -84,7 +78,6 @@ export function Hero() {
         tl.fromTo(".meter i", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: last + 1 }, 0).set({}, {}, last + 1);
 
         return () => {
-          split.revert();
           el.classList.remove("is-live");
         };
       });
@@ -94,8 +87,21 @@ export function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <h1 className="sr">Every shop visit, on one road.</h1>
-      <p className="giant giant-a" aria-hidden="true">Every shop.</p>
+      <div className="side">
+        <div className="intro">
+          <h1>Every shop visit, on one road.</h1>
+          <p>Visits, orders and payments for distributors’ sales teams. On Android, coming to iPhone.</p>
+          <div><a className="btn btn-yellow" href="#try">Try it here</a></div>
+        </div>
+        <div className="caps" aria-hidden="true">
+          {STEPS.map((s) => (
+            <div className="cap" key={s.id}>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="rise">
         <div className={`device ${os}`}>
           <div className="reel" tabIndex={0} role="group" aria-label="App screens">
@@ -113,25 +119,12 @@ export function Hero() {
             ))}
           </div>
         </div>
-      </div>
-      <p className="giant giant-b" aria-hidden="true">One road.</p>
-      <div className="caps" aria-hidden="true">
-        {STEPS.map((s) => (
-          <div className="cap" key={s.id}>
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
-          </div>
-        ))}
-      </div>
-      <div className="os" role="group" aria-label="Phone">
-        <button type="button" aria-pressed={os === "and"} onClick={() => setOs("and")}>Android</button>
-        <button type="button" aria-pressed={os === "ios"} onClick={() => setOs("ios")}>iPhone, coming</button>
+        <div className="os" role="group" aria-label="Phone">
+          <button type="button" aria-pressed={os === "and"} onClick={() => setOs("and")}>Android</button>
+          <button type="button" aria-pressed={os === "ios"} onClick={() => setOs("ios")}>iPhone, coming</button>
+        </div>
       </div>
       <div className="meter" aria-hidden="true"><i /></div>
-      <div className="hero-foot">
-        <p>Visits, orders and payments for distributors’ sales teams. On Android, coming to iPhone.</p>
-        <a className="btn btn-green" href="#try">Try it here</a>
-      </div>
     </section>
   );
 }

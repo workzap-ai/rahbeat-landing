@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const SCENES = [
   { tone: "sun", time: "9:00", title: "Start the day.", text: "One button. Attendance is marked and the route begins.", demo: <StartDay /> },
   { tone: "blue", time: "10:30", title: "Walk in knowing.", text: "What the shop owes and what is late, before you say hello.", demo: <CheckIn /> },
-  { tone: "green", time: "10:45", title: "Order in taps.", text: "Stock and price on screen. Slide, and the office has it.", demo: <TakeOrder /> },
+  { tone: "deep", time: "10:45", title: "Order in taps.", text: "Stock and price on screen. Slide, and the office has it.", demo: <TakeOrder /> },
   { tone: "white", time: "11:00", title: "Take the money.", text: "Cash, cheque or bank, checked before it is saved.", demo: <TakePayment /> },
   { tone: "night", time: "18:00", title: "See your day.", text: "Orders, collections and visits, without asking the office.", demo: <Numbers /> },
 ];
