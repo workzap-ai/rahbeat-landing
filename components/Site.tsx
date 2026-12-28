@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MODULES, TRADES, rs, type Module, type Trade } from "@/lib/trades";
 import { DemoForm } from "./DemoForm";
 import { Rahbeat, Workzap } from "./Logo";
@@ -20,6 +20,17 @@ function stepsFor(trade: Trade, on: Record<Module, boolean>, stop: Trade["stops"
   ];
 }
 
+const ICONS: Record<Step["kind"], string> = {
+  in: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  photo: "M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  order: "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
+  payment: "M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  report: "M6 3h9l3 3v15H6zM9 10h6M9 14h6",
+};
+const Icon = ({ kind }: { kind: Step["kind"] }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[kind]} /></svg>
+);
+
 function Gauge({ done, of }: { done: number; of: number }) {
   return (
     <svg className="gauge" viewBox="0 0 280 164" role="img" aria-label={`${done} of ${of} visits done`}>
@@ -37,6 +48,10 @@ export function Site() {
   const [at, setAt] = useState({ stop: 0, step: 0 });
   const [log, setLog] = useState<Entry[]>([]);
 
+  const [auto, setAuto] = useState(true);
+  const [seen, setSeen] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+
   const restart = () => { setAt({ stop: 0, step: 0 }); setLog([]); };
   const pick = (t: Trade) => { setTrade(t); setOn(t.modules); restart(); };
 
@@ -52,6 +67,21 @@ export function Site() {
     setLog([{ time: `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`, text: step.log, place: stop[0] }, ...log]);
     setAt(at.step + 1 < steps.length ? { stop: at.stop, step: at.step + 1 } : { stop: at.stop + 1, step: 0 });
   }
+
+  // the day plays itself while it is on screen, until the visitor takes over
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false);
+    const seer = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    seer.observe(stage.current!);
+    return () => seer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!auto || !seen) return;
+    const t = setTimeout(act, finished ? 4000 : 1600);
+    return () => clearTimeout(t);
+  });
+
+  const done = Math.min(at.stop, trade.stops.length);
 
   return (
     <>
@@ -76,7 +106,7 @@ export function Site() {
         <section className="try" id="try" aria-labelledby="try-h">
           <div className="head">
             <h2 id="try-h">Run a {trade.person.toLowerCase()}’s day.</h2>
-            <p>Tap the dark button on the phone and watch the office board fill. Switch parts off and the day gets shorter.</p>
+            <p>Watch it play, or tap the dark button yourself. Switch parts off and the day gets shorter.</p>
             <div className="parts" role="group" aria-label="Parts switched on">
               {MODULES.map(([id, label]) => (
                 <button type="button" key={id} role="switch" aria-checked={on[id]} onClick={() => { setOn({ ...on, [id]: !on[id] }); restart(); }}>
@@ -86,12 +116,14 @@ export function Site() {
             </div>
           </div>
 
-          <div className="stage">
+          <div className="stage" ref={stage}>
+            {log.length > 0 && <span className="packet" key={log.length} aria-hidden="true">{log[0].text}</span>}
             <div className="phone">
               <div className="screen">
                 <p className="hi"><span>{trade.person}</span><b>{finished ? "Day done" : "Today"}</b></p>
                 <Gauge done={Math.min(at.stop, trade.stops.length)} of={trade.stops.length} />
                 <div className="card" key={`${trade.id}-${at.stop}-${at.step}`}>
+                  {!finished && <span className="icon"><Icon kind={step.kind} /></span>}
                   {finished ? (
                     <><p className="small">All {trade.places} visited</p><p className="title">Well done</p><p className="small">The day is on record.</p></>
                   ) : (
@@ -104,23 +136,28 @@ export function Site() {
                 </div>
                 <div className="dots" aria-hidden="true">{steps.map((s, i) => <i key={s.kind} className={finished || i < at.step ? "done" : i === at.step ? "now" : ""} />)}</div>
                 <p className="sent" aria-hidden="true">{log[0] ? `Office got: ${log[0].text}` : ""}</p>
-                <button type="button" className="act" onClick={act}>{finished ? "Start again" : step.button}</button>
+                <button type="button" className={auto ? "act auto" : "act"} key={`b${log.length}`} onClick={() => { setAuto(false); act(); }}>{finished ? "Start again" : step.button}</button>
               </div>
             </div>
 
             <div className="board">
               <p className="board-h">Office board <span>in design</span></p>
+              <ol className="route" aria-label="Stops on the route" style={{ "--go": Math.min(done, trade.stops.length - 1) / (trade.stops.length - 1) } as React.CSSProperties}>
+                <li className="van" aria-hidden="true" />
+                {trade.stops.map((s, i) => <li key={s[0]} className={i < done ? "done" : i === done ? "now" : ""}><i>{i < done ? "✓" : i + 1}</i>{s[0]}</li>)}
+              </ol>
               <dl>
-                <div><dt>Visits</dt><dd>{Math.min(at.stop, trade.stops.length)}</dd></div>
-                {on.order && trade.modules.order && <div><dt>Ordered</dt><dd>{rs(sum("Order"))}</dd></div>}
-                {on.payment && trade.stops.some((s) => s[3]) && <div><dt>Collected</dt><dd>{rs(sum("Collected"))}</dd></div>}
+                <div><dt>Visits</dt><dd key={done}>{done}</dd></div>
+                {on.order && trade.modules.order && <div><dt>Ordered</dt><dd key={sum("Order")}>{rs(sum("Order"))}</dd></div>}
+                {on.payment && trade.stops.some((s) => s[3]) && <div><dt>Collected</dt><dd key={sum("Collected")}>{rs(sum("Collected"))}</dd></div>}
               </dl>
               <ul aria-live="polite">
-                {log.length === 0 && <li className="empty">Nothing yet. Check in on the phone.</li>}
-                {log.slice(0, 6).map((e, i) => <li key={log.length - i}><time>{e.time}</time><b>{e.text}</b><span>{e.place}</span></li>)}
+                {log.length === 0 && <li className="empty">Waiting for the first check-in.</li>}
+                {log.slice(0, 4).map((e, i) => <li key={log.length - i}><time>{e.time}</time><b>{e.text}</b><span>{e.place}</span></li>)}
               </ul>
             </div>
           </div>
+          <button type="button" className="pause" aria-pressed={!auto} onClick={() => setAuto(!auto)}>{auto ? "Pause the day" : "Play the day"}</button>
         </section>
 
         <Screens />
