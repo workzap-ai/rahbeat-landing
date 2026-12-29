@@ -142,9 +142,9 @@ export function Road() {
           <p>Start, visit, money, end of day. Keep scrolling</p>
         </div>
         <dl className="hud">
-          <div><dt>Visits</dt><dd><Count to={now.visits} show={String} /></dd></div>
-          <div><dt>Ordered</dt><dd><Count to={now.order} show={rs} /></dd></div>
-          <div><dt>Collected</dt><dd><Count to={now.paid} show={rs} /></dd></div>
+          <div><i className="bump" key={now.visits} /><dt>Visits</dt><dd><Count to={now.visits} show={String} /></dd></div>
+          <div><i className="bump" key={now.order} /><dt>Ordered</dt><dd><Count to={now.order} show={rs} /></dd></div>
+          <div><i className="bump" key={now.paid} /><dt>Collected</dt><dd><Count to={now.paid} show={rs} /></dd></div>
         </dl>
       </div>
 
