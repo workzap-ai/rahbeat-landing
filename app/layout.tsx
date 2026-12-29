@@ -6,8 +6,8 @@ import "./globals.css";
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Rahbeat by Workzap: the app for field teams",
-  description: "A field team app for any business, still being built.",
+  title: "Rehbar by Workzap: run your sales team from your phone",
+  description: "Visits, orders and payments from your field team, live. For small and large businesses. Still being built.",
   icons: { icon: asset("/mark.svg") },
 };
 export const viewport: Viewport = { themeColor: "#bbd4f6" };

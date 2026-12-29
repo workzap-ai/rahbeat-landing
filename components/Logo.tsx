@@ -8,7 +8,7 @@ export function Workzap() {
   );
 }
 
-export function Rahbeat() {
+export function Rehbar() {
   return (
     <span className="rb">
       <svg className="rb-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -17,7 +17,7 @@ export function Rahbeat() {
         <circle className="rb-stop" cx="47" cy="17" r="7" fill="var(--sky)" />
       </svg>
       <span className="rb-word">
-        rahbeat
+        rehbar
         <small>by Workzap</small>
       </span>
     </span>

@@ -3,9 +3,9 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useMotion } from "@/lib/motion";
 import { Hero } from "./Hero";
-import { Looks } from "./Looks";
-import { Moments } from "./Moments";
-import { Rahbeat } from "./Logo";
+import { Rehbar } from "./Logo";
+import { Pricing } from "./Pricing";
+import { Why } from "./Why";
 import { Night } from "./Night";
 import { Opening } from "./Opening";
 import { Owner } from "./Owner";
@@ -83,11 +83,11 @@ export function Site() {
 
   return (
     <div ref={root}>
-      <div className="curtain" aria-hidden="true"><Rahbeat /></div>
-      <a className="skip" href="#try">Skip to the demo</a>
+      <div className="curtain" aria-hidden="true"><Rehbar /></div>
+      <a className="skip" href="#demo">Skip to the demo</a>
       <div className="progress" aria-hidden="true" />
       <header className="nav">
-        <a href="#top" aria-label="Rahbeat by Workzap, top of page"><Rahbeat /></a>
+        <a href="#top" aria-label="Rehbar by Workzap, top of page"><Rehbar /></a>
         <span className="clock" aria-hidden="true"><i /><b>08:00</b></span>
         <a className="btn" href="#demo">Get a demo</a>
       </header>
@@ -99,9 +99,9 @@ export function Site() {
         </div>
         <Opening />
         <Road />
-        <Moments />
-        <Looks />
+        <Why />
         <Owner />
+        <Pricing />
         <Night />
       </main>
     </div>

@@ -13,7 +13,7 @@ export function DemoForm() {
   function open(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    const text = `Rahbeat: ${d.get("topic")}\nName: ${d.get("name")}\nBusiness: ${d.get("business")}\n${d.get("note") || ""}`.trim();
+    const text = `Rehbar: ${d.get("topic")}\nName: ${d.get("name")}\nBusiness: ${d.get("business")}\nCity: ${d.get("city")}\nEmployees: ${d.get("employees")}\nLanguage: ${d.get("language")}\n${d.get("note") || ""}`.trim();
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     setHref(url);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -32,6 +32,17 @@ export function DemoForm() {
       </fieldset>
       <label>Your name<input name="name" required autoComplete="name" maxLength={80} /></label>
       <label>Business<input name="business" required autoComplete="organization" maxLength={80} /></label>
+      <label>City<input name="city" required autoComplete="address-level2" maxLength={60} /></label>
+      <label>Employees who need the app<input name="employees" type="number" inputMode="numeric" min={1} max={100000} required /></label>
+      <fieldset>
+        <legend>Preferred language</legend>
+        {["English", "Urdu"].map((l, i) => (
+          <label className="chip" key={l}>
+            <input type="radio" name="language" value={l} defaultChecked={i === 0} />
+            <span>{l}</span>
+          </label>
+        ))}
+      </fieldset>
       <label className="wide">Message (optional)<textarea name="note" rows={3} maxLength={500} /></label>
       <button className="btn wide" type="submit">Open WhatsApp</button>
       <p className="wide hint" aria-live="polite">

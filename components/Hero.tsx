@@ -71,12 +71,17 @@ export function Hero() {
       <Skyline className="near-town" seed={4} />
 
       <div className="pitch">
-        <h1 aria-label="Every visit, on record">
-          <span className="line" aria-hidden="true">Every visit,</span>
-          <span className="line" aria-hidden="true">on record</span>
+        <h1 aria-label="Run your sales team from your phone">
+          <span className="line" aria-hidden="true">Run your sales</span>
+          <span className="line" aria-hidden="true">team from</span>
+          <span className="line" aria-hidden="true">your phone</span>
         </h1>
-        <p className="lead">Rahbeat is being built for any business with a team in the field: an app for the person visiting, an app for the owner, and a website with live tracking</p>
-        <div className="cta"><a className="btn" href="#road">Ride the day</a></div>
+        <p className="lead">Your salespeople visit shops, take orders and collect payments with Rehbar. You see each visit, order and rupee the same day, with one bike or a fleet of trucks.</p>
+        <ul className="who">
+          <li><b>Salesperson</b>Android app</li>
+          <li><b>Owner</b>Phone app and website</li>
+        </ul>
+        <div className="cta"><a className="btn" href="#road">See a working day</a><a className="btn ghost" href="#demo">Get a demo</a></div>
       </div>
 
       <figure className="art">

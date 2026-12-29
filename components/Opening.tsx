@@ -59,8 +59,8 @@ export function Opening() {
   return (
     <section className="op" ref={root} aria-labelledby="op-h">
       <div className="op-words">
-        <span className="tag">The app’s own opening</span>
-        <h2 id="op-h">From the first tap</h2>
+        <span className="tag">For your salesperson</span>
+        <h2 id="op-h">An app your field staff can learn in minutes</h2>
         <ol>
           {STEPS.map((s, i) => (
             <li key={s.title} className={i === at ? "on" : i < at ? "past" : ""}>
@@ -89,7 +89,7 @@ export function Opening() {
             <div className={`splash${at === 0 ? " on" : ""}`}>
               <i className="sunball" />
               <img className="sunpin" src={img("pin")} alt="" width={150} height={218} />
-              <b className="name">{[..."Rahbeat"].map((c, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}>{c}</span>)}</b>
+              <b className="name">{[..."Rehbar"].map((c, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}>{c}</span>)}</b>
               <img className="city" src={img("dawn")} alt="" width={1536} height={609} />
               <img className="car" src={asset("/truck.webp")} alt="" width={760} height={393} />
             </div>
