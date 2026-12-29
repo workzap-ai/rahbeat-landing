@@ -139,7 +139,7 @@ export function Road() {
       <div className="road-top">
         <div>
           <h2 id="road-h">Follow one day</h2>
-          <p>Start, visit, money, end of day. Keep scrolling</p>
+          <p>One field person’s day, from first check-in to close. Keep scrolling</p>
         </div>
         <dl className="hud">
           <div><i className="bump" key={now.visits} /><dt>Visits</dt><dd><Count to={now.visits} show={String} /></dd></div>

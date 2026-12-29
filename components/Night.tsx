@@ -29,7 +29,7 @@ export function Night() {
         <div>
           <p className="clocked">18:00, day ended</p>
           <h2 id="ask-h">Tell us how your team works</h2>
-          <p>Ask for a walk through, or get support. English and Urdu.</p>
+          <p>Salespeople, visit staff or both: ask for a walk through or get support. English and Urdu.</p>
         </div>
         <DemoForm />
       </section>

@@ -59,8 +59,8 @@ export function Opening() {
   return (
     <section className="op" ref={root} aria-labelledby="op-h">
       <div className="op-words">
-        <span className="tag">For your salesperson</span>
-        <h2 id="op-h">An app your field staff can learn in minutes</h2>
+        <span className="tag">For salespeople and visit staff</span>
+        <h2 id="op-h">The app your field person carries all day</h2>
         <ol>
           {STEPS.map((s, i) => (
             <li key={s.title} className={i === at ? "on" : i < at ? "past" : ""}>

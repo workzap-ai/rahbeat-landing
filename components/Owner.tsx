@@ -25,8 +25,8 @@ export function Owner() {
     <section className="owner" ref={root} aria-labelledby="owner-h">
       <div className="head">
         <span className="tag">For you, the owner</span>
-        <h2 id="owner-h">You see it all live</h2>
-        <p>A website with the whole team on one map, and a separate owner app for your phone. Shown with sample data.</p>
+        <h2 id="owner-h">See your whole field team live</h2>
+        <p>Salespeople and visit staff on one map on the website, and a separate owner app for your phone. Shown with sample data.</p>
       </div>
       <div className="monitor">
         <div className="screen3d">

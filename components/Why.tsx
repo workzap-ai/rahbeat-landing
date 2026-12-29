@@ -5,7 +5,7 @@ import { gsap, useMotion } from "@/lib/motion";
 
 // A business owner's four daily questions, and what Rehbar records instead of a phone call.
 const ROWS = [
-  { ask: "Did they really visit the shop?", title: "Every visit is proven", text: "Check-in saves the place and the time at the shop door." },
+  { ask: "Did they really visit the shop?", title: "Every visit is proven", text: "Check-in saves the place and the time, and the visit report says what happened." },
   { ask: "Where is that order? Who wrote it down?", title: "Orders reach the office by themselves", text: "Taken at the shop. With no signal, they wait on the phone and go later." },
   { ask: "The shop says it paid. Where is the money?", title: "Every payment has a record", text: "Amount, receipt number and a photo of the cheque or cash." },
   { ask: "Is our product really on the shelf?", title: "The shelf photo answers", text: "AI reads it and shows empty space and missing price tags." },
@@ -69,8 +69,8 @@ export function Why() {
     <section className="why" id="why" ref={root} aria-labelledby="why-h">
       <div className="head">
         <span className="tag">For your business</span>
-        <h2 id="why-h">Why Rehbar?</h2>
-        <p>When your team is out of the office, you only know what they tell you on the phone. Rehbar turns those questions into records.</p>
+        <h2 id="why-h">Why your business needs Rehbar</h2>
+        <p>Your people are out all day, selling or visiting. Without a record you only know what they tell you on the phone. Rehbar gives you the record.</p>
       </div>
       <ul>
         {ROWS.map((r, i) => (

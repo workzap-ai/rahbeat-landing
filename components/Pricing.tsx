@@ -24,7 +24,7 @@ export function Pricing() {
       <div className="head">
         <span className="tag">For you, the owner</span>
         <h2 id="price-h">Simple price per employee</h2>
-        <p>Pay for the people who use the app. Teams of {FROM} or more get {OFF * 100}% off every employee.</p>
+        <p>Pay for each salesperson or visit employee who uses the app. Teams of {FROM} or more get {OFF * 100}% off every employee.</p>
       </div>
       <div className="price-grid">
         <div className="price-card">

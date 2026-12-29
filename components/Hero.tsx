@@ -71,12 +71,12 @@ export function Hero() {
       <Skyline className="near-town" seed={4} />
 
       <div className="pitch">
-        <h1 aria-label="Run your sales team from your phone">
-          <span className="line" aria-hidden="true">Run your sales</span>
+        <h1 aria-label="Run your field team from your phone">
+          <span className="line" aria-hidden="true">Run your field</span>
           <span className="line" aria-hidden="true">team from</span>
           <span className="line" aria-hidden="true">your phone</span>
         </h1>
-        <p className="lead">Your salespeople visit shops, take orders and collect payments with Rehbar. You see each visit, order and rupee the same day, with one bike or a fleet of trucks.</p>
+        <p className="lead">Rehbar is the app for your salespeople and field visit staff. They check in at the shop, take photos, orders and payments, and send the visit report. You see all of it the same day.</p>
         <div className="cta"><a className="btn" href="#road">See a working day</a><a className="btn ghost" href="#demo">Get a demo</a></div>
       </div>
 
