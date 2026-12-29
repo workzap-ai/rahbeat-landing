@@ -9,7 +9,8 @@ import { rs } from "@/lib/trades";
 import { Count } from "./Count";
 import { Skyline } from "./Hero";
 import { AiShot } from "./AiShot";
-import { Store, type Act } from "./Store";
+import { RoadBike, Store, type Act } from "./Store";
+import { gsap as motion } from "gsap";
 
 // Two visits, then the end of the day. "act" opens the shop up and plays that step inside it. All names and figures are invented.
 type Stop = { time: string; shot: string; act?: Act; sign: string; title: string; text: string; toast: string; visits: number; order: number; paid: number };
@@ -108,6 +109,16 @@ export function Road() {
   });
 
   const now = STOPS[at];
+  // the rider on the road sits, and the wheels turn
+  useEffect(() => {
+    const bike = root.current!.querySelector(".moto")!;
+    const ctx = motion.context(() => {
+      const sit = { "thigh-f": -72, "shin-f": 66, "thigh-b": -66, "shin-b": 60, "arm-f": -52, "fore-f": -26, "arm-b": -46, "fore-b": -24 };
+      for (const [k, v] of Object.entries(sit)) motion.set(bike.querySelector(`.${k}`), { rotation: v, svgOrigin: "0 0" });
+      motion.to(bike.querySelectorAll(".spoke"), { rotation: 360, svgOrigin: "0 0", duration: 0.5, ease: "none", repeat: -1 });
+    });
+    return () => ctx.revert();
+  }, []);
   // each step plays from its beginning, and only once the road is on screen
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -165,10 +176,7 @@ export function Road() {
 
       <div className="ground" aria-hidden="true"><div className="lane" /></div>
       <Truck />
-      <div className="moto" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/story/bike.webp")} alt="" width={620} height={522} />
-      </div>
+      <div className="moto" aria-hidden="true"><RoadBike /></div>
       <ol className="rail" aria-hidden="true">
         {STOPS.map((s, i) => <li key={s.time} className={i <= at ? "on" : ""}>{s.time}</li>)}
       </ol>
