@@ -624,9 +624,6 @@ main { overflow-x: clip; }
 .moto img { display: block; width: 100%; height: auto; }
 .road-sec .truck, .road-sec .moto { transition: opacity .35s; }
 .road-sec.afoot .truck, .road-sec.afoot .moto { opacity: 0; animation: none; transition: opacity .5s .7s; }
-.road-sec.going .truck { animation: jolt .45s ease-in-out infinite alternate, roll-in 2.2s ease-out both; }
-.road-sec.going .moto { animation: jolt .38s ease-in-out infinite alternate-reverse, roll-in 2.8s ease-out both; }
-@keyframes roll-in { from { margin-left: -40vw; } }
 
 .stop.has-store .place { width: 100%; justify-self: stretch; margin: 0; }
 .store { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 100%; aspect-ratio: 10 / 9; margin-inline: auto; max-width: 100%; }
@@ -736,22 +733,28 @@ main { overflow-x: clip; }
 @keyframes mark { from { opacity: 0; scale: 1.3; } to { opacity: 1; scale: 1; } }
 
 /* a visit is made on foot: the vehicles wait out of sight and the road passes under the salesperson */
-.walker { position: absolute; z-index: 6; left: calc(12vw + var(--far) * 19vw); bottom: 2.75rem; transition: left 1.4s linear; height: clamp(8rem, 24svh, 14rem); aspect-ratio: 276 / 600; background-repeat: no-repeat; background-size: 1700% 100%; pointer-events: none; filter: drop-shadow(0 .3rem .25rem rgb(12 27 51 / .25)); animation: stride 1.1s steps(16) infinite; }
+.walker { position: absolute; z-index: 6; left: 16vw; bottom: 2.75rem; height: clamp(8rem, 24svh, 14rem); aspect-ratio: 276 / 600; background-repeat: no-repeat; background-size: 1700% 100%; pointer-events: none; filter: drop-shadow(0 .3rem .25rem rgb(12 27 51 / .25)); animation: stride 1.1s steps(16) infinite; }
 @keyframes stride { from { background-position: 0 0; } to { background-position: 100% 0; } }
-.road-sec.afoot .lane { right: -6rem; animation: pass 1.1s linear infinite; }
+/* the world passes at the speed of whoever is moving: a walk, or the faster drive to the next shop */
+.road-sec:is(.afoot, .going) .lane { right: -6rem; animation: pass .75s linear infinite; }
+.road-sec:is(.afoot, .going) .street { right: -420px; animation: street-pass 3.3s linear infinite; }
+.road-sec.going .lane { animation-duration: .3s; }
+.road-sec.going .street { animation-duration: 1.3s; }
+.road-sec.going .hub { animation: turn .5s linear infinite; }
+@keyframes street-pass { to { translate: -420px 0; } }
+@keyframes turn { to { rotate: 360deg; } }
 @keyframes pass { to { translate: -6rem 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .walker, .road-sec.afoot .lane { animation: none; }
+  .walker, .road-sec :is(.lane, .street, .hub) { animation: none !important; }
   .walker { background-position: 100% 0; }
 }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes blink { 20% { opacity: .95; } }
 @media (max-width: 61.99rem) {
-  .walker { left: calc(2vw + var(--far) * 68vw); height: clamp(5.5rem, 13svh, 7rem); }
+  .walker { left: 6vw; height: clamp(5.5rem, 13svh, 7rem); }
 }
-.walker.back { scale: -1 1; }
 /* something is booked: a ring goes out from the phone in his hand */
 .walker .ping { position: absolute; left: 82%; top: 31%; width: 1rem; aspect-ratio: 1; margin: -.5rem; border-radius: 50%; border: 3px solid var(--blue); opacity: 0; animation: ping 1.2s .3s ease-out 2; }
 @keyframes ping { from { opacity: 1; scale: .4; } to { opacity: 0; scale: 2.8; } }
-@media (prefers-reduced-motion: reduce) { .walker { transition: none; } .walker .ping { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .walker .ping { animation: none; } }
 .why .ask-face > span { grid-row: auto; }

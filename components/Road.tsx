@@ -59,8 +59,11 @@ function Truck() {
       <image href={asset("/truck.webp")} width="760" height="393" />
       {[147, 601].map((cx) => (
         <g className="spokes" key={cx}>
-          <circle cx={cx} cy="335" r="30" />
-          {[0, 72, 144, 216, 288].map((d) => <rect key={d} x={cx - 4} y="309" width="8" height="18" rx="4" transform={`rotate(${d} ${cx} 335)`} />)}
+          {/* the inner group turns by itself while the truck is travelling */}
+          <g className="hub" style={{ transformOrigin: `${cx}px 335px` }}>
+            <circle cx={cx} cy="335" r="30" />
+            {[0, 72, 144, 216, 288].map((d) => <rect key={d} x={cx - 4} y="309" width="8" height="18" rx="4" transform={`rotate(${d} ${cx} 335)`} />)}
+          </g>
         </g>
       ))}
     </svg>
@@ -175,7 +178,7 @@ export function Road() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/story/bike.webp")} alt="" width={620} height={522} />
       </div>
-      {seen && now.foot && <Walker far={Math.max(0, STOPS.slice(0, at).reverse().findIndex((s) => !s.foot)) / 8} />}
+      {seen && now.foot && <Walker step={at} />}
       <ol className="rail" aria-hidden="true">
         {STOPS.map((s, i) => <li key={s.time} className={i <= at ? "on" : ""}>{s.time}</li>)}
       </ol>
