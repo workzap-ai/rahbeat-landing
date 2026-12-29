@@ -1,29 +1,8 @@
+import { Shelf } from "./Shelf";
 
 // The app's photo screens, with what its AI reads: brand names, price tags, tidiness and gaps on a shelf,
 // and the two amounts on a cheque. The figures are an example, and a person always checks them.
-// A display with nothing on it that belongs to one trade: plain blocks on three boards, small tags under them,
-// one empty place and one block out of line. That is what the reading looks for in any shop.
-const BLOCKS: [number, number, number, number, string][] = [
-  // x, board, width, height, colour
-  [22, 0, 46, 66, "#1d4ed8"], [74, 0, 46, 66, "#1d4ed8"], [132, 0, 34, 52, "#86a9e0"], [172, 0, 34, 52, "#86a9e0"], [220, 0, 56, 60, "#bbd4f6"], [284, 0, 56, 60, "#bbd4f6"],
-  [22, 1, 60, 48, "#86a9e0"], [90, 1, 60, 48, "#86a9e0"], [266, 1, 34, 70, "#1d4ed8"], [306, 1, 34, 70, "#1d4ed8"],
-  [22, 2, 40, 58, "#bbd4f6"], [68, 2, 40, 58, "#bbd4f6"], [132, 2, 52, 62, "#2e4a7d"], [204, 2, 52, 62, "#2e4a7d"], [286, 2, 54, 46, "#86a9e0"],
-];
-const floor = (board: number) => 96 + board * 100;
-
-const display = (
-  <svg viewBox="0 0 360 320" role="img" aria-label="A photo of a shop display">
-    <rect width="360" height="320" fill="#f7fafe" />
-    {[0, 1, 2].map((b) => <rect key={b} x="10" y={floor(b)} width="340" height="8" rx="4" fill="#0c1b33" />)}
-    {BLOCKS.map(([x, board, w, h, color], i) => (
-      <g key={i} transform={i === 13 ? `rotate(14 ${x + w / 2} ${floor(board)})` : undefined}>
-        <rect x={x} y={floor(board) - h} width={w} height={h} rx="7" fill={color} />
-        <rect x={x + 7} y={floor(board) - h * 0.62} width={w - 14} height={h * 0.26} rx="3" fill="#fff" opacity=".8" />
-      </g>
-    ))}
-    {[[40, 0], [136, 0], [242, 0], [40, 1], [280, 1], [146, 2], [218, 2]].map(([x, b]) => <rect key={`${x}-${b}`} x={x} y={floor(b) + 12} width="34" height="11" rx="4" fill="#ffd98a" />)}
-  </svg>
-);
+const display = <Shelf />;
 
 // what the reading marks on the picture: label, left, top, width, height in percent
 const MARKS: [string, string, number, number, number, number][] = [
