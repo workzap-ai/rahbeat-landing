@@ -86,7 +86,7 @@ export function Road() {
       scrollTrigger: {
         id: "ride", trigger: root.current,
         // the road never rests between two steps: it glides on to the next one in the direction of the scroll
-        snap: { snapTo: 1 / (STOPS.length - 1), inertia: false, duration: { min: 0.25, max: 0.7 }, delay: 0.08, ease: "power2.inOut" }, start: "top top", end: () => `+=${far() * PACE}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / (STOPS.length - 1), inertia: false, duration: { min: 0.5, max: 1.2 }, delay: 0.15, ease: "power2.inOut" }, start: "top top", end: () => `+=${far() * PACE}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
         onUpdate: (s) => {
           setAt(Math.round(s.progress * (STOPS.length - 1)));
           spin.forEach((set) => set(s.progress * 5400));
