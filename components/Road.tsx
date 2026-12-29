@@ -86,14 +86,14 @@ export function Road() {
       scrollTrigger: {
         id: "ride", trigger: root.current,
         // the road never rests between two steps: it glides on to the next one in the direction of the scroll
-        snap: { snapTo: 1 / (STOPS.length - 1), inertia: false, duration: { min: 0.5, max: 1.2 }, delay: 0.15, ease: "power2.inOut" }, start: "top top", end: () => `+=${far() * PACE}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / (STOPS.length - 1), inertia: false, duration: 1.5, delay: 0.1, ease: "sine.inOut" }, start: "top top", end: () => `+=${far() * PACE}`, pin: true, scrub: 1.1, invalidateOnRefresh: true,
         onUpdate: (s) => {
           setAt(Math.round(s.progress * (STOPS.length - 1)));
           spin.forEach((set) => set(s.progress * 5400));
         },
       },
     });
-    const along = () => ({ trigger: root.current, start: "top top", end: () => `+=${far() * PACE}`, scrub: 0.7, invalidateOnRefresh: true });
+    const along = () => ({ trigger: root.current, start: "top top", end: () => `+=${far() * PACE}`, scrub: 1.1, invalidateOnRefresh: true });
     gsap.to(".lane", { backgroundPositionX: () => `${-far() * 1.6}px`, ease: "none", scrollTrigger: along() });
     gsap.to(".street", { backgroundPositionX: () => `${-far() * 0.9}px`, ease: "none", scrollTrigger: along() });
     gsap.to(".road-town", { xPercent: -28, ease: "none", scrollTrigger: along() });
@@ -107,9 +107,9 @@ export function Road() {
         defaults: { ease: "back.out(1.6)" },
       });
       show
-        .from(q(".shot"), { y: 160, rotation: 14, scale: 0.7, autoAlpha: 0, duration: 0.7 })
-        .from(q(".info > *"), { x: -60, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" }, 0.05)
-        .from(q(".said"), { scale: 0.3, autoAlpha: 0, duration: 0.45 }, 0.75);
+        .from(q(".shot"), { y: 70, scale: 0.9, autoAlpha: 0, duration: 1.1, ease: "power3.out" })
+        .from(q(".info > *"), { x: -40, autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }, 0.1)
+        .from(q(".said"), { scale: 0.6, autoAlpha: 0, duration: 0.7 }, 1.1);
       // the plain stops have a shop card; the others open the shop up, which moves by itself
       if (q(".pin").length) show
         .from(q(".shop"), { scaleY: 0, transformOrigin: "50% 100%", duration: 0.7 }, 0.1)
