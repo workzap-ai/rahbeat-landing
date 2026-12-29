@@ -588,14 +588,14 @@ main { overflow-x: clip; }
 /* the photo screens inside the phone, in the app's own colours and words */
 .aishot { position: relative; display: flex; flex-direction: column; gap: 3cqw; aspect-ratio: 360 / 762; padding: 4cqw 4cqw 5cqw; background: #e4eefb; color: var(--ink); overflow: hidden; text-align: left; }
 .aishot .title { font-size: 6cqw; font-weight: 600; }
-.aishot .view { position: relative; flex: none; aspect-ratio: 720 / 640; border-radius: 5cqw; overflow: hidden; background: #2e4a7d; }
+.aishot .view { position: relative; flex: none; aspect-ratio: 360 / 320; border-radius: 5cqw; overflow: hidden; background: #f7fafe; }
 .aishot .view svg { display: block; width: 100%; height: 100%; object-fit: cover; }
 .aishot.camera { background: var(--ink); color: #fff; }
-.aishot.camera .view { margin-block: auto; aspect-ratio: 720 / 640; }
+.aishot.camera .view { margin-block: auto; }
 .aishot .corners { position: absolute; inset: 4cqw; border: 1.4cqw solid #fff; border-radius: 5cqw; mask: linear-gradient(#000 0 0) top left / 14% 12% no-repeat, linear-gradient(#000 0 0) top right / 14% 12% no-repeat, linear-gradient(#000 0 0) bottom left / 14% 12% no-repeat, linear-gradient(#000 0 0) bottom right / 14% 12% no-repeat; }
 .aishot .take { display: grid; place-items: center; height: 13cqw; border-radius: 99px; background: #fff; color: var(--ink); font-size: 4.6cqw; font-weight: 600; }
 .aishot .white { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.stop.on .aishot .white { animation: blink .7s 5.6s; }
+.stop.on .aishot .white { animation: blink .7s 2.4s; }
 .aishot .sweep { position: absolute; left: 0; right: 0; top: 0; height: 1.2cqw; background: var(--blue); box-shadow: 0 0 5cqw 2cqw rgb(29 78 216 / .55); opacity: 0; }
 .stop.on .aishot .sweep { animation: scan 1.3s ease-in-out 3 alternate; }
 @keyframes scan { 0% { top: 0; opacity: 1; } 100% { top: 98%; opacity: 1; } }
@@ -649,37 +649,7 @@ main { overflow-x: clip; }
 @keyframes blink { 20% { opacity: .95; } }
 .stop.a-cheque-stop { --said: 2.8s; }
 
-/* inside the shop: the view fills the section, the app's screen stands beside it */
-.inside-view { position: absolute; inset: 0; z-index: 2; background: var(--mid); overflow: hidden; animation: enter .7s ease-out both; }
-.inside-view > svg { display: block; width: 100%; height: 100%; font-family: inherit; }
-.inside-view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(238 244 254 / .96) 0 18%, rgb(238 244 254 / 0) 40%), linear-gradient(rgb(238 244 254 / .9) 0 12%, rgb(238 244 254 / 0) 21%); }
-@keyframes enter { from { opacity: 0; scale: .7; } }
-.road-sec.indoors .track, .road-sec.indoors .road-top { position: relative; z-index: 3; }
-.road-sec.indoors .rail { z-index: 6; }
-/* the screen comes up from the phone in the salesperson's hand */
-.stop.a-photo-stop.on .shot > :first-child { animation: from-hand 1s 4.2s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes from-hand { from { opacity: 0; translate: -30vw -8vh; scale: .08; } 30% { opacity: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }
-@media (min-width: 62rem) {
-  .stop.has-store .shot { grid-column: 3; justify-self: center; }
-  .stop.has-store .info { grid-column: 1; }
-  .stop.has-store { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
-  .stop.has-store .place { display: none; }
-}
-@media (max-width: 61.99rem) {
-  .inside-view::after { background: linear-gradient(rgb(238 244 254 / .95) 0 34%, rgb(238 244 254 / 0) 48%); }
-  .stop.has-store { grid-template-rows: auto minmax(0, .8fr) minmax(0, 1fr); padding-bottom: 2.75rem; }
-  .stop.has-store .shot { grid-row: 3; }
-  .stop.has-store .place { display: none; }
-  .stop.has-store .info p { display: none; }
-}
-/* the words stay readable over the aisle, and the message sits under the screen */
-.stop.has-store .info, .stop.walk-stop .info { padding: 1rem 1.25rem; border-radius: 1.25rem; }
-.stop.has-store .info { background: rgb(255 255 255 / .94); box-shadow: var(--shadow); }
-.stop.has-store .said { right: auto; left: 50%; translate: -50% 0; top: auto; bottom: -1.7rem; }
-.road-sec.indoors .rail li { box-shadow: 0 0 0 1px var(--line); }
-.road-sec.indoors .rail li:not(.on) { background: var(--paper); color: var(--ink-2); }
-@media (max-width: 61.99rem) { .stop.has-store .info { padding: .4rem 1rem; } }
-
+.stop.walk-stop .info { padding: 1rem 1.25rem; }
 /* beside the phone: goods into the order, the cheque into the app */
 .prop { position: absolute; left: 0; bottom: 30%; pointer-events: none; }
 .picks b { position: absolute; left: 2rem; bottom: calc(var(--i) * 3.4rem); padding: .45rem 1.1rem; border-radius: 99px; background: var(--blue); color: var(--paper); font-weight: 600; white-space: nowrap; box-shadow: var(--shadow); animation: pick 2.2s calc(.5s + var(--i) * .6s) both; }
@@ -716,3 +686,21 @@ main { overflow-x: clip; }
   .stop.p-none .place { display: none; }
   .picks b { left: -3rem; }
 }
+
+/* taking the picture: the view settles, the button is pressed, and the photo is put away with the visit */
+.stop.on .aishot.camera .view svg { animation: settle 2.2s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes settle { from { scale: 1.3; translate: 4% -3%; filter: blur(3px); } 60% { filter: blur(0); } to { scale: 1; translate: 0 0; } }
+.stop.on .aishot .corners { animation: focus 1s .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes focus { from { scale: 1.25; opacity: 0; } to { scale: 1; opacity: 1; } }
+.stop.on .aishot .take { animation: press .35s 2.1s ease-in-out; }
+@keyframes press { 50% { scale: .92; background: var(--sky); } }
+.aishot .kept { position: absolute; left: 6cqw; right: 6cqw; bottom: 22cqw; display: flex; align-items: center; gap: 3cqw; padding: 3cqw; border-radius: 4cqw; background: #fff; color: var(--ink); font-size: 4cqw; opacity: 0; }
+.aishot .kept svg { flex: none; width: 16cqw; height: auto; border-radius: 2cqw; }
+.stop.on .aishot .kept { animation: kept .7s 3s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes kept { from { opacity: 0; translate: 0 -40cqw; scale: 1.5; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.aishot .mark { position: absolute; border: .8cqw solid #178a5b; border-radius: 2.5cqw; font-style: normal; opacity: 0; }
+.aishot .mark.fix { border-color: #e08a00; }
+.aishot .mark b { position: absolute; left: 0; top: 0; padding: .4cqw 1.6cqw; border-radius: 0 0 2cqw 0; background: var(--ink); color: #fff; font-size: 2.7cqw; white-space: nowrap; }
+.aishot .mark:last-of-type b { top: auto; bottom: 100%; }
+.stop.on .aishot .mark { animation: mark .45s calc(1.6s + var(--i) * .7s) cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes mark { from { opacity: 0; scale: 1.3; } to { opacity: 1; scale: 1; } }

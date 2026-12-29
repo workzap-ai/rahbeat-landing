@@ -9,18 +9,17 @@ import { rs } from "@/lib/trades";
 import { Count } from "./Count";
 import { Skyline } from "./Hero";
 import { AiShot } from "./AiShot";
-import { Inside, type Act } from "./Inside";
 import { Walker } from "./Walker";
 import { Prop, type PropName } from "./Prop";
 
 // Two visits, then the end of the day. "act" opens the shop up and plays that step inside it. All names and figures are invented.
-type Stop = { time: string; shot: string; act?: Act; prop?: PropName; walk?: "in" | "out"; sign: string; title: string; text: string; toast: string; visits: number; order: number; paid: number };
+type Stop = { time: string; shot: string; prop?: PropName; walk?: "in" | "out"; sign: string; title: string; text: string; toast: string; visits: number; order: number; paid: number };
 export const STOPS: Stop[] = [
   { time: "09:00", shot: "start", sign: "Depot", title: "Start the day", text: "One first check-in marks attendance and starts location sharing for the day.", toast: "Day started", visits: 0, order: 0, paid: 0 },
   { time: "12:20", shot: "travel", sign: "Sana Traders", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
   { time: "12:31", shot: "home", walk: "in", sign: "Sana Traders", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
   { time: "12:32", shot: "visit", prop: "none", sign: "Sana Traders", title: "Open the visit", text: "Take a photo, order, payment and visit report, on one screen.", toast: "Visit open", visits: 2, order: 0, paid: 0 },
-  { time: "12:34", shot: "ai-camera", act: "photo", sign: "Sana Traders", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
+  { time: "12:34", shot: "ai-camera", prop: "none", sign: "Sana Traders", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
   { time: "12:36", shot: "ai-shelf", prop: "none", sign: "Sana Traders", title: "AI reads the photo", text: "Brand labels, price tags, cleanliness and empty space, with a score.", toast: "Shelf checked", visits: 2, order: 0, paid: 0 },
   { time: "12:40", shot: "order", prop: "order", sign: "Sana Traders", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
   { time: "12:45", shot: "cheque", prop: "cheque", sign: "Sana Traders", title: "Receive the cheque", text: "The shopkeeper hands it over, and the amount is entered.", toast: "Cheque received", visits: 2, order: 7560, paid: 0 },
@@ -124,15 +123,12 @@ export function Road() {
   }, []);
 
   return (
-    <section className={`road-sec${now.act ? " indoors" : ""}${seen && now.shot === "travel" ? " going" : ""}`} id="road" ref={root} aria-labelledby="road-h">
+    <section className={`road-sec${seen && now.shot === "travel" ? " going" : ""}`} id="road" ref={root} aria-labelledby="road-h">
       <div className="road-sky" />
       <div className="road-sun" aria-hidden="true" />
       <Sky />
       <Skyline className="road-town" seed={2} />
       <div className="street" aria-hidden="true" />
-
-      {/* made again for each step, so each one plays from its beginning */}
-      {seen && now.act && <Inside key={at} act={now.act} />}
 
       <div className="road-top">
         <div>
@@ -148,7 +144,7 @@ export function Road() {
 
       <ol className="track">
         {STOPS.map((s, i) => (
-          <li className={`stop${s.act ? ` has-store a-${s.act}-stop` : ""}${s.prop ? ` with-prop p-${s.prop}` : ""}${s.walk ? ` walk-stop walk-${s.walk}` : ""}${seen && i === at ? " on" : ""}`} key={s.time}>
+          <li className={`stop${s.prop ? ` with-prop p-${s.prop}` : ""}${s.walk ? ` walk-stop walk-${s.walk}` : ""}${seen && i === at ? " on" : ""}`} key={s.time}>
             <div className="info">
               <time>{s.time}</time>
               <h3>{s.title}</h3>
@@ -160,7 +156,7 @@ export function Road() {
             </div>
             <div className="place">
               {s.prop && seen && i === at && <Prop name={s.prop} />}
-              {!s.act && !s.prop && (
+              {!s.prop && (
                 <>
                   <span className="pin" aria-hidden="true" />
                   <Shop name={s.sign} />
