@@ -38,6 +38,7 @@ export function Good({ kind, x, y, w, h, fill, label }: { kind: Kind; x: number;
         <ellipse cx={c} cy={y + h * 0.6} rx={w * 0.26} ry={h * 0.07} fill={fill} />
         <rect x={x + w * 0.2} y={y + h * 0.71} width={w * 0.6} height="2.5" rx="1" fill={fill} />
         <Shade x={x} y={y + h * neck} w={w} h={h * (1 - neck)} r={4} />
+        <text x={c} y={y + h * 0.54} textAnchor="middle" fontSize={w * 0.19} fontWeight="800" fill={fill}>WORKZAP</text>
       </>
     );
   }
@@ -64,6 +65,7 @@ export function Good({ kind, x, y, w, h, fill, label }: { kind: Kind; x: number;
         <circle cx={c} cy={y + h * 0.28} r={w * 0.17} fill={label} />
         <rect x={x + w * 0.18} y={y + h * 0.82} width={w * 0.5} height="3" rx="1.5" fill="#fff" opacity=".75" />
         <Shade x={x} y={y + 5} w={w} h={h - 5} r={2} />
+        <text x={c} y={y + h * 0.56} textAnchor="middle" fontSize={w * 0.17} fontWeight="800" fill={fill}>WORKZAP</text>
       </>
     );
   }

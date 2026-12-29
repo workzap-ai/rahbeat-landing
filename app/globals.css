@@ -423,64 +423,11 @@ main { overflow-x: clip; }
 .op-words li p { display: none; }
 .op-phone { width: min(19rem, 72vw, 32svh); }
 .op .device .body .status { background: #1d4ed8; color: #fff; }
-.welcome { position: relative; aspect-ratio: 360 / 762; overflow: hidden; background: #06154a; container-type: inline-size; color: #fff; text-align: left; font-size: 4cqw; }
-.strip { display: flex; height: 100%; transition: translate .7s cubic-bezier(.65, 0, .35, 1); }
-.page { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
-.art-img { width: 100%; height: 76%; object-fit: cover; scale: 1.12; transition: scale 2.2s cubic-bezier(.2, .8, .2, 1); }
-.page.on .art-img { scale: 1; }
-.page::after { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 30%; background: linear-gradient(transparent, #06154a); }
-.told { position: absolute; z-index: 2; left: 7cqw; right: 7cqw; bottom: 21%; display: grid; gap: 2cqw; }
-.told b { font-size: 8cqw; line-height: 1.12; font-weight: 600; }
-.told p { color: #dbe6ff; line-height: 1.4; }
-.foot { position: absolute; z-index: 3; left: 6cqw; right: 6cqw; bottom: 5%; display: flex; gap: 3cqw; }
-.foot span { display: grid; place-items: center; height: 13cqw; border-radius: 99px; font-weight: 600; font-size: 4.4cqw; }
-.skip-b { width: 30%; background: rgb(255 255 255 / .14); }
-.next-b { position: relative; flex: 1; overflow: hidden; background: #fff; color: #0c1b33; }
-.next-b i { position: absolute; left: 0; right: 0; bottom: 0; height: 1.6cqw; background: #ffd166; transform-origin: left; transition: scale .5s; }
-.ov { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
-.ov > * { position: absolute; }
-.waves i { left: 10%; right: 10%; top: 58%; aspect-ratio: 3.4; border: .9cqw solid #ffd166; border-radius: 50%; opacity: 0; }
-.page.on .waves i { animation: wave 2.4s ease-out infinite; } .page.on .waves i:nth-child(2) { animation-delay: .8s; } .page.on .waves i:nth-child(3) { animation-delay: 1.6s; }
-@keyframes wave { from { opacity: 1; scale: .15; } to { opacity: 0; scale: 1.1; } }
-.ov-card { left: 5cqw; right: 5cqw; top: 5cqw; display: grid; padding: 4cqw 5cqw; border-radius: 6cqw; background: #101a33; box-shadow: 0 3cqw 8cqw rgb(0 0 0 / .35); font-weight: 500; opacity: 0; translate: 0 -30cqw; }
-.ov-card b { font-size: 8cqw; color: #ffd166; }
-.page.on .turn { animation: show-hide 3.4s .5s both; }
-.page.on .arrived { animation: drop .5s 3.9s both; }
-@keyframes show-hide { 0% { opacity: 0; translate: 0 -30cqw; } 12%, 88% { opacity: 1; translate: 0; } 100% { opacity: 0; translate: 0 -30cqw; } }
-@keyframes drop { to { opacity: 1; translate: 0; } }
-.ov-pin { left: 44%; top: 27%; width: 14%; height: auto; opacity: 0; translate: 0 -40cqw; }
-.page.on .ov-pin { animation: drop .7s 3.6s cubic-bezier(.3, 1.6, .5, 1) both; }
-.chips span, .sends span { left: 6cqw; top: calc(8% + var(--i) * 9%); display: flex; align-items: center; gap: 2cqw; padding: 2.4cqw 4cqw; border-radius: 99px; background: #fff; color: #0c1b33; font-weight: 600; box-shadow: 0 2cqw 6cqw rgb(12 27 51 / .3); opacity: 0; }
-.page.on .chips span { animation: chip .5s calc(.5s + var(--i) * .7s) cubic-bezier(.3, 1.5, .5, 1) both; }
-@keyframes chip { from { opacity: 0; translate: -20cqw 0; scale: .6; } to { opacity: 1; translate: 0; scale: 1; } }
-.chips span::before { content: "✓"; display: grid; place-items: center; width: 6cqw; height: 6cqw; border-radius: 50%; background: #1d4ed8; color: #fff; font-size: 3.4cqw; }
-.scan { left: 42%; right: 4%; top: 8%; height: 1.2cqw; background: #ffd166; box-shadow: 0 0 5cqw 2cqw rgb(255 209 102 / .6); opacity: 0; }
-.page.on .scan { animation: scan 1.8s .3s ease-in-out 2; }
-@keyframes scan { 0% { opacity: 1; top: 8%; } 100% { opacity: 1; top: 44%; } }
-.score { left: 5cqw; top: 36%; display: grid; gap: 1.4cqw; padding: 4cqw; border-radius: 5cqw; background: #fff; color: #0c1b33; box-shadow: 0 3cqw 8cqw rgb(12 27 51 / .35); }
-.score b { font-size: 11cqw; line-height: 1; color: #1d4ed8; } .score small { font-size: 3cqw; color: #4d5d7c; }
-.score > span { font-size: 3.6cqw; font-weight: 500; opacity: 0; }
-.score > span::before { content: "✓ "; color: #1d4ed8; } .score > .fix::before { content: "! "; color: #b4580a; }
-.page.on .score > span { animation: drop .4s calc(1s + var(--i) * .5s) both; }
-.sends span { left: auto; right: 6cqw; }
-.sends span::after { content: "◷"; color: #b4580a; }
-.page.on .sends span { animation: chip .5s calc(.4s + var(--i) * .5s) both, away .8s calc(3s + var(--i) * .35s) ease-in forwards, back .5s calc(4.4s + var(--i) * .35s) forwards; }
+.welcome { position: relative; aspect-ratio: 540 / 1064; overflow: hidden; background: #1d4ed8; }
+.welcome video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; }
+.welcome video.on { opacity: 1; }
 @keyframes away { to { translate: 30cqw -30cqw; opacity: 0; } }
 @keyframes back { from { translate: 0; opacity: 0; scale: .7; } to { translate: 0; opacity: 1; scale: 1; background: #d9f5e3; } }
-/* splash */
-.splash { position: absolute; inset: 0; z-index: 5; background: linear-gradient(#1d4ed8 30%, #7ea2ff 75%); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1); clip-path: circle(150% at 50% 34%); }
-.splash:not(.on) { clip-path: circle(0% at 50% 34%); }
-.splash > * { position: absolute; }
-.sunball { left: 50%; top: 34%; width: 32cqw; height: 32cqw; translate: -50% -50%; border-radius: 50%; background: #ffd166; box-shadow: 0 0 18cqw 9cqw rgb(255 233 168 / .45); }
-.sunpin { left: 50%; top: 34%; width: 34cqw; height: auto; translate: -50% -50%; opacity: 0; }
-.name { left: 0; right: 0; top: 52%; display: flex; justify-content: center; font-size: 12cqw; font-weight: 600; }
-.city { left: 0; bottom: 0; width: 100%; height: 36%; object-fit: cover; }
-.car { bottom: 3%; left: 22%; width: 56%; height: auto; }
-.splash.on .sunball { animation: rise 1.3s cubic-bezier(.3, .7, .3, 1) both, gone .3s 1.5s forwards; }
-.splash.on .sunpin { animation: turn .7s 1.5s cubic-bezier(.3, 1.5, .5, 1) both; }
-.splash.on .name span { animation: letter .45s calc(1.9s + var(--i) * .06s) both; }
-.splash.on .city { animation: up 1s ease-out both; }
-.splash.on .car { animation: drive 2.2s .3s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes rise { from { top: 108%; } }
 @keyframes gone { to { opacity: 0; } }
 @keyframes turn { from { opacity: 0; scale: .1 1; } to { opacity: 1; scale: 1; } }
@@ -510,13 +457,6 @@ main { overflow-x: clip; }
 .device .body:has(.glass > .clip.sent-or) .status, .device .body:has(.glass > .clip.paid-or) .status { background: #ffbe8c; color: var(--ink); }
 .device .body:has(.glass > .clip.ended) .status { background: #07103a; color: #fff; }
 .device .body:has(.glass > .clip) .status em, .device .body:has(.travel) .status em { filter: none; border-color: currentColor; }
-.op .device .body .status { background: #0c1b33; color: #fff; }
-.op .device .body:has(.splash.on) .status { background: #b9d4f6; color: var(--ink); }
-.welcome { background: #0c1b33; }
-.page::after { background: linear-gradient(transparent, #0c1b33); }
-.told p { color: #dbe4f5; }
-.splash { background: linear-gradient(#b9d4f6, #e4eefb 55%, #f6f8fc); color: var(--ink); }
-.chips span::before { background: #0c1b33; }
 
 /* the pop-up labels sit above the phones, so they never cover a screen */
 .t0, .t1, .t2 { top: -5%; }
@@ -723,27 +663,47 @@ main { overflow-x: clip; }
 .aishot .fly svg { display: block; width: 100%; height: 100%; }
 .aishot .take { position: relative; }
 .aishot .take::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10cqw; aspect-ratio: 1; margin: -5cqw; border-radius: 50%; border: 1cqw solid #fff; opacity: 0; }
-.aishot .kept { position: absolute; left: 6cqw; right: 6cqw; bottom: 22cqw; display: flex; align-items: center; gap: 3cqw; padding: 3cqw; border-radius: 4cqw; background: #fff; color: var(--ink); font-size: 4cqw; opacity: 0; }
+.aishot .kept { position: absolute; left: 6cqw; right: 6cqw; bottom: 31cqw; display: flex; align-items: center; gap: 3cqw; padding: 3cqw; border-radius: 4cqw; background: #fff; color: var(--ink); font-size: 4cqw; opacity: 0; }
 .aishot .kept svg { flex: none; width: 16cqw; height: auto; border-radius: 2cqw; }
-.slide.on .aishot.camera .view svg, .stop.on .aishot.camera .view svg { animation: handheld 5s ease-in-out infinite; }
-.stop.on .aishot .corners { animation: lock-on 5s ease-in-out infinite; }
-.stop.on .aishot .spot { animation: hunt 5s ease-in-out infinite; }
-.stop.on .aishot .shut { animation: shutter 5s linear infinite; }
-.stop.on .aishot .white { animation: fire 5s linear infinite; }
-.stop.on .aishot .take { animation: push 5s ease-in-out infinite; }
-.stop.on .aishot .take::after { animation: ring 5s ease-out infinite; }
-.stop.on .aishot .fly { animation: fly-in 5s cubic-bezier(.5, 0, .3, 1) infinite; }
-.stop.on .aishot .kept { animation: stored 5s cubic-bezier(.2, .8, .2, 1) infinite; }
-@keyframes handheld { 0% { scale: 1.32; translate: 5% -4%; rotate: -2.5deg; filter: blur(3px); } 14% { scale: 1.2; translate: -4% 2%; rotate: 1.8deg; filter: blur(2px); } 26% { scale: 1.12; translate: 2.5% 1%; rotate: -1deg; filter: blur(1px); } 38%, 58% { scale: 1.04; translate: 0 0; rotate: 0deg; filter: blur(0); } 78% { scale: 1.09; translate: -2% -1%; rotate: .8deg; } 100% { scale: 1.32; translate: 5% -4%; rotate: -2.5deg; filter: blur(3px); } }
-@keyframes lock-on { 0% { scale: 1.2; opacity: 0; } 10% { opacity: 1; } 24% { scale: 1.08; } 32% { scale: .93; border-color: #fff; } 38%, 52% { scale: 1; opacity: 1; border-color: #4ade80; } 62%, 100% { scale: 1; opacity: .5; border-color: #fff; } }
-@keyframes hunt { 0%, 8% { opacity: 0; translate: -130% -60%; scale: 1.5; } 14% { opacity: 1; } 22% { translate: 120% 40%; scale: 1.2; } 32% { translate: 0 0; scale: .8; border-color: #fde047; } 36% { scale: 1; } 38%, 45% { opacity: 1; border-color: #4ade80; } 48%, 100% { opacity: 0; } }
-@keyframes push { 0%, 42%, 54%, 100% { scale: 1; background: #fff; } 47% { scale: .86; background: var(--sky); } }
-@keyframes ring { 0%, 46% { opacity: 0; scale: .4; } 47% { opacity: 1; } 60%, 100% { opacity: 0; scale: 3.4; } }
-@keyframes shutter { 0%, 47.5% { opacity: 0; } 49%, 51% { opacity: 1; } 52.5%, 100% { opacity: 0; } }
-@keyframes fire { 0%, 51% { opacity: 0; } 52.5% { opacity: .92; } 58%, 100% { opacity: 0; } }
-@keyframes fly-in { 0%, 52% { opacity: 0; translate: 0 0; scale: 1; rotate: 0deg; } 54%, 60% { opacity: 1; translate: 0 0; scale: .96; rotate: -2deg; } 74% { opacity: 1; translate: -33cqw 76.7cqw; scale: .174; rotate: 0deg; } 76%, 100% { opacity: 0; translate: -33cqw 76.7cqw; scale: .174; } }
-@keyframes stored { 0%, 66% { opacity: 0; scale: .9; } 72% { opacity: 1; scale: 1; } 75% { scale: 1.06; } 78%, 95% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .aishot.camera :is(svg, .corners, .spot, .shut, .white, .take, .fly), .aishot.camera .take::after { animation: none !important; } .aishot.camera .kept { animation: none !important; opacity: 1; } }
+/* the camera, with the app's own strokes: 8s, lock 0-28%, tap 33%, flash 39%, reading 42-60%, marks to 68% */
+.aishot .cam-brand { display: flex; align-items: baseline; gap: 2cqw; } .cam-brand b { font-size: 6.4cqw; font-weight: 700; } .cam-brand small { font-size: 3.6cqw; color: #ffd166; }
+.aishot.camera .view i { position: absolute; font-style: normal; opacity: 0; }
+.aishot.camera .corners { border-width: 2cqw; opacity: 0; }
+.aishot.camera .spot { border-width: 1.2cqw; border-color: #ef6c3f; }
+.aishot .scanline { left: 0; right: 0; top: 0; height: 22%; margin-top: -19%; border-bottom: 1.6cqw solid #ef6c3f; background: linear-gradient(transparent, rgb(239 108 63 / .5)); }
+.aishot .ck { display: grid; place-items: center; width: 10cqw; aspect-ratio: 1; margin: -5cqw; border-radius: 50%; border: 1cqw solid #fff; background: #1d4ed8; color: #fff; font-size: 5.4cqw; box-shadow: 0 1cqw 3cqw rgb(0 0 0 / .35); }
+.aishot .ck.a { left: 17%; top: 17%; } .aishot .ck.b { left: 79%; top: 74%; }
+.aishot .box { left: 43%; top: 38%; width: 28%; height: 25%; border: 1.8cqw solid #ef6c3f; border-radius: 2.5cqw; box-shadow: 0 0 3cqw rgb(239 108 63 / .7); }
+.aishot .underline { left: 4%; top: 94%; width: 30%; height: 2.4cqw; border-radius: 2cqw; background: #ef6c3f; transform-origin: left; }
+.aishot .shoot-btn { position: relative; flex: none; align-self: center; width: 19cqw; aspect-ratio: 1; border-radius: 50%; border: 1.6cqw solid #fff; }
+.aishot .shoot-btn::before { content: ""; position: absolute; inset: 1.4cqw; border-radius: 50%; background: #fff; }
+.aishot .finger { position: absolute; left: 45%; top: 45%; width: 14cqw; aspect-ratio: 1; border-radius: 50%; border: 1.4cqw solid #ef6c3f; background: rgb(239 108 63 / .35); opacity: 0; }
+.stop.on .aishot.camera .view svg { animation: handheld 8s ease-in-out infinite; }
+.stop.on .aishot.camera .corners { animation: cam-lock 8s ease-in-out infinite; }
+.stop.on .aishot.camera .spot { animation: cam-hunt 8s ease-in-out infinite; }
+.stop.on .aishot .finger { animation: cam-tap 8s ease-out infinite; }
+.stop.on .aishot .shoot-btn::before { animation: cam-press 8s ease-in-out infinite; }
+.stop.on .aishot .white { animation: cam-flash 8s linear infinite; }
+.stop.on .aishot .scanline { animation: cam-scan 8s linear infinite; }
+.stop.on .aishot .ck.a { animation: cam-mark 8s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.stop.on .aishot .box { animation: cam-box 8s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.stop.on .aishot .ck.b { animation: cam-mark2 8s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.stop.on .aishot .underline { animation: cam-line 8s ease-out infinite; }
+.stop.on .aishot .fly { animation: cam-fly 8s cubic-bezier(.5, 0, .3, 1) infinite; }
+.stop.on .aishot .kept { animation: cam-kept 8s cubic-bezier(.2, .8, .2, 1) infinite; }
+@keyframes cam-lock { 0% { scale: 1.2; opacity: 0; } 8% { opacity: 1; } 18% { scale: 1.08; } 24% { scale: .93; border-color: #fff; } 29%, 37% { scale: 1; opacity: 1; border-color: #4ade80; } 41%, 100% { opacity: 0; } }
+@keyframes cam-hunt { 0%, 5% { opacity: 0; translate: -130% -60%; scale: 1.5; } 9% { opacity: 1; } 16% { translate: 120% 40%; scale: 1.2; } 24% { translate: 0 0; scale: .8; } 29%, 33% { opacity: 1; scale: 1; border-color: #4ade80; } 37%, 100% { opacity: 0; } }
+@keyframes cam-tap { 0%, 24% { opacity: 0; translate: 12cqw 14cqw; scale: 1.3; } 33% { opacity: 1; translate: 0 0; scale: 1; } 36% { opacity: 1; scale: .7; } 43% { opacity: 0; scale: 2.2; } 100% { opacity: 0; } }
+@keyframes cam-press { 0%, 33%, 40%, 100% { scale: 1; } 36% { scale: .72; } }
+@keyframes cam-flash { 0%, 37% { opacity: 0; } 38.5% { opacity: .95; } 43%, 100% { opacity: 0; } }
+@keyframes cam-scan { 0%, 43% { opacity: 0; top: 0; } 44% { opacity: 1; top: 0; } 60% { opacity: 1; top: 100%; } 61%, 100% { opacity: 0; top: 100%; } }
+@keyframes cam-mark { 0%, 47% { opacity: 0; scale: .2; } 52%, 80% { opacity: 1; scale: 1; } 84%, 100% { opacity: 0; } }
+@keyframes cam-box { 0%, 50% { opacity: 0; scale: 1.5; } 56%, 80% { opacity: 1; scale: 1; } 84%, 100% { opacity: 0; } }
+@keyframes cam-mark2 { 0%, 56% { opacity: 0; scale: .2; } 61%, 80% { opacity: 1; scale: 1; } 84%, 100% { opacity: 0; } }
+@keyframes cam-line { 0%, 58% { opacity: 0; scale: 0 1; } 59% { opacity: 1; } 67%, 80% { opacity: 1; scale: 1 1; } 84%, 100% { opacity: 0; } }
+@keyframes cam-fly { 0%, 79% { opacity: 0; translate: 0 0; scale: 1; } 80% { opacity: 1; } 87% { opacity: 1; translate: -18% 62%; scale: .3; } 89%, 100% { opacity: 0; translate: -18% 62%; scale: .3; } }
+@keyframes cam-kept { 0%, 86% { opacity: 0; scale: .9; } 89% { opacity: 1; scale: 1.05; } 91%, 98% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .aishot.camera :is(svg, .spot, .white, .fly, .finger, .scanline), .aishot .shoot-btn::before { animation: none !important; } .aishot.camera :is(.corners, .ck, .box, .underline, .kept) { animation: none !important; opacity: 1; } }
 .aishot .mark { position: absolute; border: .8cqw solid #178a5b; border-radius: 2.5cqw; font-style: normal; opacity: 0; }
 .aishot .mark.fix { border-color: #e08a00; }
 .aishot .mark b { position: absolute; left: 0; top: 0; padding: .4cqw 1.6cqw; border-radius: 0 0 2cqw 0; background: var(--ink); color: #fff; font-size: 2.7cqw; white-space: nowrap; }

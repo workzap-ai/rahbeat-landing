@@ -32,13 +32,21 @@ export function AiShot({ step }: { step: "camera" | "shelf" | "cheque" | "report
   if (step === "camera") {
     return (
       <div className="aishot camera">
+        <p className="cam-brand"><b>rehbar</b><small>by Workzap</small></p>
         <b className="title">Take a clear photo</b>
         <div className="cam-stage">
-          <div className="view">{display}<i className="corners" /><i className="spot" /><i className="shut" /></div>
+          {/* the app's own strokes: corners, the tap, the flash, the reading line and what it finds */}
+          <div className="view">
+            {display}
+            <i className="corners" /><i className="spot" />
+            <i className="scanline" />
+            <i className="ck a">✓</i><i className="ck b">✓</i>
+            <i className="box" /><i className="underline" />
+          </div>
           {/* the picture just taken, on its way into the visit */}
           <span className="fly">{display}</span>
         </div>
-        <span className="take">Take photo</span>
+        <span className="shoot-btn"><i className="finger" /></span>
         <span className="kept">{display}<b>Saved with the visit</b></span>
         <i className="white" />
       </div>
