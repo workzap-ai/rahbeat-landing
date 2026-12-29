@@ -19,7 +19,11 @@ export function AiShot({ step }: { step: "camera" | "shelf" | "cheque" }) {
     return (
       <div className="aishot camera">
         <b className="title">Take a clear photo</b>
-        <div className="view">{display}<i className="corners" /></div>
+        <div className="cam-stage">
+          <div className="view">{display}<i className="corners" /><i className="spot" /><i className="shut" /></div>
+          {/* the picture just taken, on its way into the visit */}
+          <span className="fly">{display}</span>
+        </div>
         <span className="take">Take photo</span>
         <span className="kept">{display}<b>Saved with the visit</b></span>
         <i className="white" />

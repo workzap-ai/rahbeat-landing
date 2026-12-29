@@ -643,7 +643,6 @@ main { overflow-x: clip; }
 .aishot .corners { position: absolute; inset: 4cqw; border: 1.4cqw solid #fff; border-radius: 5cqw; mask: linear-gradient(#000 0 0) top left / 14% 12% no-repeat, linear-gradient(#000 0 0) top right / 14% 12% no-repeat, linear-gradient(#000 0 0) bottom left / 14% 12% no-repeat, linear-gradient(#000 0 0) bottom right / 14% 12% no-repeat; }
 .aishot .take { display: grid; place-items: center; height: 13cqw; border-radius: 99px; background: #fff; color: var(--ink); font-size: 4.6cqw; font-weight: 600; }
 .aishot .white { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.stop.on .aishot .white { animation: blink .7s 2.4s; }
 .aishot .sweep { position: absolute; left: 0; right: 0; top: 0; height: 1.2cqw; background: var(--blue); box-shadow: 0 0 5cqw 2cqw rgb(29 78 216 / .55); opacity: 0; }
 .stop.on .aishot .sweep { animation: scan 1.3s ease-in-out 3 alternate; }
 @keyframes scan { 0% { top: 0; opacity: 1; } 100% { top: 98%; opacity: 1; } }
@@ -714,17 +713,37 @@ main { overflow-x: clip; }
   .picks b { left: -3rem; }
 }
 
-/* taking the picture: the view settles, the button is pressed, and the photo is put away with the visit */
-.stop.on .aishot.camera .view svg { animation: settle 2.2s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes settle { from { scale: 1.3; translate: 4% -3%; filter: blur(3px); } 60% { filter: blur(0); } to { scale: 1; translate: 0 0; } }
-.stop.on .aishot .corners { animation: focus 1s .9s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes focus { from { scale: 1.25; opacity: 0; } to { scale: 1; opacity: 1; } }
-.stop.on .aishot .take { animation: press .35s 2.1s ease-in-out; }
-@keyframes press { 50% { scale: .92; background: var(--sky); } }
+/* taking the picture, over and over: the hand settles, focus hunts and locks, the button is pressed,
+   the shutter shuts, the flash fires and the picture drops into the visit */
+.aishot.camera .cam-stage { position: relative; flex: none; margin-block: auto; }
+.aishot.camera .cam-stage .view { margin: 0; }
+.aishot .spot { position: absolute; left: 42%; top: 40%; width: 18%; aspect-ratio: 1; border: .8cqw solid #fde047; border-radius: 1.5cqw; opacity: 0; }
+.aishot .shut { position: absolute; inset: 0; background: #000; opacity: 0; }
+.aishot .fly { position: absolute; inset: 0; z-index: 3; border: 1.6cqw solid #fff; border-radius: 4cqw; overflow: hidden; box-shadow: 0 3cqw 6cqw rgb(0 0 0 / .4); opacity: 0; }
+.aishot .fly svg { display: block; width: 100%; height: 100%; }
+.aishot .take { position: relative; }
+.aishot .take::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10cqw; aspect-ratio: 1; margin: -5cqw; border-radius: 50%; border: 1cqw solid #fff; opacity: 0; }
 .aishot .kept { position: absolute; left: 6cqw; right: 6cqw; bottom: 22cqw; display: flex; align-items: center; gap: 3cqw; padding: 3cqw; border-radius: 4cqw; background: #fff; color: var(--ink); font-size: 4cqw; opacity: 0; }
 .aishot .kept svg { flex: none; width: 16cqw; height: auto; border-radius: 2cqw; }
-.stop.on .aishot .kept { animation: kept .7s 3s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes kept { from { opacity: 0; translate: 0 -40cqw; scale: 1.5; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.slide.on .aishot.camera .view svg, .stop.on .aishot.camera .view svg { animation: handheld 5s ease-in-out infinite; }
+.stop.on .aishot .corners { animation: lock-on 5s ease-in-out infinite; }
+.stop.on .aishot .spot { animation: hunt 5s ease-in-out infinite; }
+.stop.on .aishot .shut { animation: shutter 5s linear infinite; }
+.stop.on .aishot .white { animation: fire 5s linear infinite; }
+.stop.on .aishot .take { animation: push 5s ease-in-out infinite; }
+.stop.on .aishot .take::after { animation: ring 5s ease-out infinite; }
+.stop.on .aishot .fly { animation: fly-in 5s cubic-bezier(.5, 0, .3, 1) infinite; }
+.stop.on .aishot .kept { animation: stored 5s cubic-bezier(.2, .8, .2, 1) infinite; }
+@keyframes handheld { 0% { scale: 1.32; translate: 5% -4%; rotate: -2.5deg; filter: blur(3px); } 14% { scale: 1.2; translate: -4% 2%; rotate: 1.8deg; filter: blur(2px); } 26% { scale: 1.12; translate: 2.5% 1%; rotate: -1deg; filter: blur(1px); } 38%, 58% { scale: 1.04; translate: 0 0; rotate: 0deg; filter: blur(0); } 78% { scale: 1.09; translate: -2% -1%; rotate: .8deg; } 100% { scale: 1.32; translate: 5% -4%; rotate: -2.5deg; filter: blur(3px); } }
+@keyframes lock-on { 0% { scale: 1.2; opacity: 0; } 10% { opacity: 1; } 24% { scale: 1.08; } 32% { scale: .93; border-color: #fff; } 38%, 52% { scale: 1; opacity: 1; border-color: #4ade80; } 62%, 100% { scale: 1; opacity: .5; border-color: #fff; } }
+@keyframes hunt { 0%, 8% { opacity: 0; translate: -130% -60%; scale: 1.5; } 14% { opacity: 1; } 22% { translate: 120% 40%; scale: 1.2; } 32% { translate: 0 0; scale: .8; border-color: #fde047; } 36% { scale: 1; } 38%, 45% { opacity: 1; border-color: #4ade80; } 48%, 100% { opacity: 0; } }
+@keyframes push { 0%, 42%, 54%, 100% { scale: 1; background: #fff; } 47% { scale: .86; background: var(--sky); } }
+@keyframes ring { 0%, 46% { opacity: 0; scale: .4; } 47% { opacity: 1; } 60%, 100% { opacity: 0; scale: 3.4; } }
+@keyframes shutter { 0%, 47.5% { opacity: 0; } 49%, 51% { opacity: 1; } 52.5%, 100% { opacity: 0; } }
+@keyframes fire { 0%, 51% { opacity: 0; } 52.5% { opacity: .92; } 58%, 100% { opacity: 0; } }
+@keyframes fly-in { 0%, 52% { opacity: 0; translate: 0 0; scale: 1; rotate: 0deg; } 54%, 60% { opacity: 1; translate: 0 0; scale: .96; rotate: -2deg; } 74% { opacity: 1; translate: -33cqw 76.7cqw; scale: .174; rotate: 0deg; } 76%, 100% { opacity: 0; translate: -33cqw 76.7cqw; scale: .174; } }
+@keyframes stored { 0%, 66% { opacity: 0; scale: .9; } 72% { opacity: 1; scale: 1; } 75% { scale: 1.06; } 78%, 95% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .aishot.camera :is(svg, .corners, .spot, .shut, .white, .take, .fly), .aishot.camera .take::after { animation: none !important; } .aishot.camera .kept { animation: none !important; opacity: 1; } }
 .aishot .mark { position: absolute; border: .8cqw solid #178a5b; border-radius: 2.5cqw; font-style: normal; opacity: 0; }
 .aishot .mark.fix { border-color: #e08a00; }
 .aishot .mark b { position: absolute; left: 0; top: 0; padding: .4cqw 1.6cqw; border-radius: 0 0 2cqw 0; background: var(--ink); color: #fff; font-size: 2.7cqw; white-space: nowrap; }
