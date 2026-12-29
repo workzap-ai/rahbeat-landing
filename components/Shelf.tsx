@@ -26,7 +26,7 @@ function Shade({ x, y, w, h, r }: { x: number; y: number; w: number; h: number; 
   );
 }
 
-function Good({ kind, x, y, w, h, fill, label }: { kind: Kind; x: number; y: number; w: number; h: number; fill: string; label: string }) {
+export function Good({ kind, x, y, w, h, fill, label }: { kind: Kind; x: number; y: number; w: number; h: number; fill: string; label: string }) {
   const c = x + w / 2;
   if (kind === "juice" || kind === "oil") {
     const neck = kind === "oil" ? 0.2 : 0.24;

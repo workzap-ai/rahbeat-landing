@@ -14,7 +14,21 @@ const MARKS: [string, string, number, number, number, number][] = [
 
 const SEEN = [["ok", "Brand is visible"], ["fix", "A price tag is missing"], ["fix", "Empty space on a board"], ["fix", "Not tidy: one item out of line"]];
 
-export function AiShot({ step }: { step: "camera" | "shelf" | "cheque" }) {
+export function AiShot({ step }: { step: "camera" | "shelf" | "cheque" | "report" }) {
+  if (step === "report") {
+    return (
+      <div className="aishot report">
+        <b className="title">How did the visit go?</b>
+        <p className="rp-shop">Sana Traders</p>
+        <ul className="choices">
+          {["I met the shop", "Shop was closed", "Owner not there", "Not let in", "Could not reach"].map((c, i) => <li key={c} style={{ "--i": i } as React.CSSProperties}>{c}</li>)}
+        </ul>
+        <div className="note"><small>Note for your manager (optional)</small><span>Wants delivery on Friday.</span></div>
+        <span className="send">Send report and check out</span>
+        <span className="rp-sent"><i />Report sent</span>
+      </div>
+    );
+  }
   if (step === "camera") {
     return (
       <div className="aishot camera">

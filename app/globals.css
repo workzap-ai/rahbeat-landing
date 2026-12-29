@@ -777,3 +777,32 @@ main { overflow-x: clip; }
 @keyframes ping { from { opacity: 1; scale: .4; } to { opacity: 0; scale: 2.8; } }
 @media (prefers-reduced-motion: reduce) { .walker .ping { animation: none; } }
 .why .ask-face > span { grid-row: auto; }
+
+/* product pictures on the order screen, dropping into their places one after another */
+.screen-img .pimg { position: absolute; left: 9.26%; width: 26.7%; height: 12.6%; display: grid; place-items: center; border-radius: 4cqw; background: #e3edfc; overflow: hidden; }
+.screen-img .pimg svg { display: block; height: 100%; }
+.stop.on .screen-img .pimg svg { animation: product-in .6s calc(.5s + var(--i) * .35s) cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes product-in { from { opacity: 0; translate: 0 -60%; scale: .7; } }
+
+/* the visit report: choose what happened, the note writes itself, send, sent */
+.aishot.report { gap: 2.4cqw; }
+.aishot .rp-shop { font-size: 4cqw; color: var(--ink-2); margin-top: -1.6cqw; }
+.aishot ul.choices { gap: 2.2cqw; margin-top: 2cqw; }
+.aishot .choices li { align-items: center; gap: 3cqw; padding: 3.6cqw 4cqw; border-radius: 4cqw; border: .5cqw solid transparent; background: #fff; font-size: 4.4cqw; }
+.aishot .choices li::before { width: 4.6cqw; background: #fff; border: .6cqw solid #94a3b8; }
+.stop.on .aishot .choices li { animation: appear .3s calc(.2s + var(--i) * .1s) both; }
+.stop.on .aishot .choices li:first-child { animation: appear .3s .2s both, choose .4s 1.4s forwards; }
+.stop.on .aishot .choices li:first-child::before { animation: dot .4s 1.4s forwards; }
+@keyframes choose { 50% { scale: .96; } 100% { border-color: var(--blue); background: #e8f0ff; font-weight: 600; } }
+@keyframes dot { to { border: 1.6cqw solid var(--blue); } }
+.aishot .note { display: grid; gap: 1.6cqw; margin-top: 2cqw; padding: 3.6cqw 4cqw; border-radius: 4cqw; background: #fff; font-size: 4.2cqw; min-height: 20cqw; align-content: start; }
+.aishot .note span { justify-self: start; white-space: nowrap; overflow: hidden; border-right: .5cqw solid var(--blue); }
+.stop.on .aishot .note span { animation: typing 1.4s 2.1s steps(25) both; }
+@keyframes typing { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.aishot .send { margin-top: auto; display: grid; place-items: center; min-height: 13cqw; border-radius: 99px; background: var(--ink); color: #fff; font-size: 4.4cqw; font-weight: 600; }
+.stop.on .aishot .send { animation: send-press .4s 3.9s; }
+@keyframes send-press { 50% { scale: .93; background: var(--blue); } }
+.aishot .rp-sent { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4cqw; background: #e8f0ff; font-size: 6cqw; font-weight: 600; opacity: 0; }
+.aishot .rp-sent i { width: 22cqw; aspect-ratio: 1; border-radius: 50%; background: #06512f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.stop.on .aishot .rp-sent { animation: appear .4s 4.4s both; }
+.stop.on .aishot .rp-sent i { animation: pop .5s 4.6s cubic-bezier(.3, 1.6, .5, 1) both; }

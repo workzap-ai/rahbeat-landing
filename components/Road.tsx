@@ -25,6 +25,7 @@ export const STOPS: Stop[] = [
   { time: "12:45", shot: "cheque", prop: "cheque", foot: true, sign: "Sana Traders", title: "Receive the cheque", text: "The shopkeeper hands it over, and the amount is entered.", toast: "Cheque received", visits: 2, order: 7560, paid: 0 },
   { time: "12:47", shot: "ai-cheque", prop: "none", foot: true, sign: "Sana Traders", title: "AI reads the cheque", text: "It reads the amount in figures and in words. A person checks and saves.", toast: "Payment saved", visits: 2, order: 7560, paid: 12500 },
   { time: "12:49", shot: "paid", prop: "paid", foot: true, sign: "Sana Traders", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment saved", visits: 2, order: 7560, paid: 62500 },
+  { time: "12:51", shot: "ai-report", prop: "none", foot: true, sign: "Sana Traders", title: "Write the visit report", text: "Choose what happened, add a note and send it before you leave.", toast: "Report sent", visits: 2, order: 7560, paid: 62500 },
   { time: "12:52", shot: "done", foot: true, sign: "Sana Traders", title: "Visit done", text: "The truck moves on and the next stop is ready.", toast: "Visit done", visits: 3, order: 7560, paid: 62500 },
   { time: "12:55", shot: "travel", sign: "Noor Store", title: "On to the next shop", text: "The next shop is on the map, with the way to it.", toast: "Next: Noor Store", visits: 3, order: 7560, paid: 62500 },
   { time: "13:15", shot: "home", foot: true, sign: "Noor Store", title: "Next visit", text: "The same steps at every door, as many shops as the day holds.", toast: "Checked in", visits: 3, order: 7560, paid: 62500 },
@@ -156,7 +157,7 @@ export function Road() {
               <p>{s.text}</p>
             </div>
             <div className="shot">
-              <Device os="droid">{s.shot.startsWith("ai-") ? <AiShot step={s.shot.slice(3) as "camera" | "shelf" | "cheque"} /> : <Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `The app’s screen: ${s.title}`} />}</Device>
+              <Device os="droid">{s.shot.startsWith("ai-") ? <AiShot step={s.shot.slice(3) as "camera" | "shelf" | "cheque" | "report"} /> : <Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `The app’s screen: ${s.title}`} />}</Device>
               <span className="said">{s.toast}</span>
             </div>
             <div className="place">

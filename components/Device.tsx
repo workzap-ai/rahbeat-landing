@@ -1,5 +1,9 @@
 import { asset } from "@/lib/asset";
 import { Clip, CLIPS } from "./Clip";
+import { Good } from "./Shelf";
+
+// Product pictures for the order screen, over the three empty picture places: kind, contents and label colour.
+const PRODUCTS = [["juice", "#f59e0b", "#14532d"], ["juice", "#bef264", "#fefce8"], ["oil", "#dc2626", "#fef2f2"]] as const;
 
 export type Os = "ios" | "droid";
 
@@ -12,6 +16,11 @@ export function Screen({ shot, alt, className }: { shot: string; alt: string; cl
       {files.map((f, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={f} src={asset(`/shots/${f}.webp`)} width={360} height={760} alt={i ? "" : alt} />
+      ))}
+      {shot === "order" && PRODUCTS.map(([kind, fill, label], i) => (
+        <span className="pimg" key={i} style={{ top: `${28.2 + i * 21.55}%`, "--i": i } as React.CSSProperties} aria-hidden="true">
+          <svg viewBox="0 0 80 80"><ellipse cx="40" cy="73" rx="17" ry="3" fill="#0c1b33" opacity=".18" /><Good kind={kind} x={27} y={7} w={26} h={66} fill={fill} label={label} /></svg>
+        </span>
       ))}
     </span>
   );
