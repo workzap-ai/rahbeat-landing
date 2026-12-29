@@ -77,10 +77,6 @@ export function Hero() {
           <span className="line" aria-hidden="true">your phone</span>
         </h1>
         <p className="lead">Your salespeople visit shops, take orders and collect payments with Rehbar. You see each visit, order and rupee the same day, with one bike or a fleet of trucks.</p>
-        <ul className="who">
-          <li><b>Salesperson</b>Android app</li>
-          <li><b>Owner</b>Phone app and website</li>
-        </ul>
         <div className="cta"><a className="btn" href="#road">See a working day</a><a className="btn ghost" href="#demo">Get a demo</a></div>
       </div>
 
@@ -113,7 +109,6 @@ export function Hero() {
           {[[16, 56], [214, 46], [404, 42], [584, 26]].map(([x, y]) => <circle key={x} className="pin-dot" cx={x} cy={y} r="9" />)}
           <circle className="runner" r="7"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite"><mpath href="#beat" /></animateMotion></circle>
         </svg>
-        <figcaption>Android in the middle. iPhone app coming</figcaption>
       </figure>
     </section>
   );
