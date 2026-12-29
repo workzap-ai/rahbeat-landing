@@ -1,9 +1,7 @@
 // What moves beside the phone while a step is on: goods going into the order, and the shop's cheque going into the app.
 // The cheque is drawn like a real one, with an invented bank and account.
 
-export type PropName = "order" | "cheque" | "paid" | "shoot" | "none";
-
-import { ShopShoot } from "./ShopShoot";
+export type PropName = "order" | "cheque" | "paid" | "none";
 
 export function Cheque() {
   return (
@@ -20,7 +18,6 @@ export function Cheque() {
 }
 
 export function Prop({ name }: { name: PropName }) {
-  if (name === "shoot") return <ShopShoot />;
   if (name === "order") {
     return (
       <span className="prop picks" aria-hidden="true">

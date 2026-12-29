@@ -19,7 +19,7 @@ export const STOPS: Stop[] = [
   { time: "12:20", shot: "travel", sign: "Sana Traders", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
   { time: "12:31", shot: "home", foot: true, sign: "Sana Traders", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
   { time: "12:32", shot: "visit", prop: "none", foot: true, sign: "Sana Traders", title: "Open the visit", text: "Take a photo, order, payment and visit report, on one screen.", toast: "Visit open", visits: 2, order: 0, paid: 0 },
-  { time: "12:34", shot: "ai-camera", prop: "shoot", foot: true, sign: "Sana Traders", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
+  { time: "12:34", shot: "ai-camera", prop: "none", foot: true, sign: "Sana Traders", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
   { time: "12:36", shot: "ai-shelf", prop: "none", foot: true, sign: "Sana Traders", title: "AI reads the photo", text: "Brand labels, price tags, cleanliness and empty space, with a score.", toast: "Shelf checked", visits: 2, order: 0, paid: 0 },
   { time: "12:40", shot: "order", prop: "order", foot: true, sign: "Sana Traders", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
   { time: "12:45", shot: "cheque", prop: "cheque", foot: true, sign: "Sana Traders", title: "Receive the cheque", text: "The shopkeeper hands it over, and the amount is entered.", toast: "Cheque received", visits: 2, order: 7560, paid: 0 },
@@ -128,7 +128,7 @@ export function Road() {
   }, []);
 
   return (
-    <section className={`road-sec${seen && now.shot === "travel" ? " going" : ""}${seen && now.foot ? " afoot" : ""}${seen && now.prop === "shoot" ? " at-rack" : ""}`} id="road" ref={root} aria-labelledby="road-h">
+    <section className={`road-sec${seen && now.shot === "travel" ? " going" : ""}${seen && now.foot ? " afoot" : ""}`} id="road" ref={root} aria-labelledby="road-h">
       <div className="road-sky" />
       <div className="road-sun" aria-hidden="true" />
       <Sky />
