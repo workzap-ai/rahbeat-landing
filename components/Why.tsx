@@ -11,6 +11,45 @@ const ROWS = [
   { ask: "Is our product really on the shelf?", title: "The shelf photo answers", text: "AI reads it and shows empty space and missing price tags." },
 ];
 
+// each answer comes with a small moving picture of the proof
+function Proof({ i }: { i: number }) {
+  return (
+    <svg className={`proof p${i}`} viewBox="0 0 120 100" aria-hidden="true">
+      {i === 0 && (
+        <>
+          <path className="road-line" d="M6 88C34 88 30 62 56 62s18 14 30 10" />
+          <ellipse className="ring" cx="86" cy="72" rx="16" ry="6" />
+          <g className="drop"><path d="M86 72c-10-13-16-21-16-30a16 16 0 0 1 32 0c0 9-6 17-16 30Z" /><circle cx="86" cy="42" r="6" /></g>
+          <g className="chip"><rect x="8" y="24" width="46" height="20" rx="10" /><text x="31" y="38">12:31</text></g>
+        </>
+      )}
+      {i === 1 && (
+        <>
+          <path className="office" d="M72 90V34h40v56M80 46h8M96 46h8M80 60h8M96 60h8M88 90V74h8v16" />
+          <g className="slip"><rect x="10" y="36" width="34" height="42" rx="5" /><path d="M17 48h20M17 57h20M17 66h12" /></g>
+          <path className="trail" d="M48 56h18" />
+        </>
+      )}
+      {i === 2 && (
+        <>
+          <path className="receipt" d="M30 10h60v80l-10-7-10 7-10-7-10 7-10-7-10 7Z" />
+          <path className="lines" d="M42 28h36M42 40h36M42 52h22" />
+          <g className="stamp"><circle cx="78" cy="66" r="17" /><path d="m70 66 6 6 11-12" /></g>
+        </>
+      )}
+      {i === 3 && (
+        <>
+          <path className="boards" d="M14 44h92M14 82h92" />
+          {[[22, 22, 20], [42, 22, 20], [62, 22, 20], [22, 60, 18], [62, 60, 18], [80, 60, 18]].map(([x, y, h], n) => <rect className="box" key={n} x={x} y={y + (22 - h)} width="16" height={h} rx="3" />)}
+          <rect className="gap" x="42" y="60" width="16" height="20" rx="3" />
+          <path className="frame" d="M8 22V10h14M98 10h14v12M112 78v14H98M22 92H8V78" />
+          <path className="scan" d="M12 14h96" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function Why() {
   const root = useRef<HTMLElement>(null);
   const [solved, setSolved] = useState(0);
@@ -35,15 +74,18 @@ export function Why() {
       </div>
       <ul>
         {ROWS.map((r, i) => (
-          <li key={r.ask} className={i < solved ? "solved" : ""}>
+          <li key={r.ask} className={`${i < solved ? "solved" : ""}${i === solved - 1 && solved < ROWS.length ? " now" : ""}`}>
             <div className="flip">
               <p className="ask-face"><span aria-hidden="true">?</span>{r.ask}</p>
-              <div className="answer-face"><span aria-hidden="true">✓</span><h3>{r.title}</h3><p>{r.text}</p></div>
+              <div className="answer-face"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7" pathLength="1" /></svg></span><h3>{r.title}</h3><p>{r.text}</p><Proof i={i} /></div>
             </div>
           </li>
         ))}
       </ul>
-      <p className="count" aria-hidden="true"><b>{solved}</b> of {ROWS.length} answered</p>
+      <p className="count" aria-hidden="true">
+        <span className="bars">{ROWS.map((r, i) => <i key={r.ask} className={i < solved ? "on" : ""} />)}</span>
+        <span><b>{solved}</b> of {ROWS.length} answered</span>
+      </p>
     </section>
   );
 }
