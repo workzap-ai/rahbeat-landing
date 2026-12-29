@@ -219,7 +219,7 @@ h2 { font-size: clamp(2.2rem, 4.6vw, 3.75rem); }
 .form label, .form legend { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
 .form fieldset { border: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .form legend { margin-bottom: .5rem; }
-.form input:not([type=radio]), .form textarea { width: 100%; min-height: 3rem; border: 1px solid var(--line); border-radius: .75rem; padding: .7rem .9rem; font: 400 1rem var(--font); color: var(--ink); background: var(--paper); resize: vertical; }
+.form input:not([type=radio]), .form select, .form textarea { width: 100%; min-height: 3rem; border: 1px solid var(--line); border-radius: .75rem; padding: .7rem .9rem; font: 400 1rem var(--font); color: var(--ink); background: var(--paper); resize: vertical; }
 .form .chip { position: relative; }
 .form .chip input { position: absolute; opacity: 0; }
 .chip span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1rem; border-radius: 99px; border: 1px solid var(--line); cursor: pointer; }
