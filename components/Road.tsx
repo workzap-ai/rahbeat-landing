@@ -31,6 +31,9 @@ export const STOPS: Stop[] = [
   { time: "17:45", shot: "ended", sign: "Depot", title: "Close the day", text: "Visits, orders and money in one summary for the owner.", toast: "Day ended", visits: 6, order: 92300, paid: 92500 },
 ];
 
+// pixels of scrolling for each pixel the road travels
+const PACE = 0.6;
+
 function Shop({ name }: { name: string }) {
   return (
     <svg className="shop" viewBox="0 0 260 220" aria-hidden="true">
@@ -78,14 +81,16 @@ export function Road() {
     const ride = gsap.to(track, {
       x: () => -far(), ease: "none",
       scrollTrigger: {
-        id: "ride", trigger: root.current, start: "top top", end: () => `+=${far() * 1.25}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
+        id: "ride", trigger: root.current,
+        // the road never rests between two steps: it glides on to the next one in the direction of the scroll
+        snap: { snapTo: 1 / (STOPS.length - 1), inertia: false, duration: { min: 0.25, max: 0.7 }, delay: 0.08, ease: "power2.inOut" }, start: "top top", end: () => `+=${far() * PACE}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
         onUpdate: (s) => {
           setAt(Math.round(s.progress * (STOPS.length - 1)));
           spin.forEach((set) => set(s.progress * 5400));
         },
       },
     });
-    const along = () => ({ trigger: root.current, start: "top top", end: () => `+=${far() * 1.25}`, scrub: 0.7, invalidateOnRefresh: true });
+    const along = () => ({ trigger: root.current, start: "top top", end: () => `+=${far() * PACE}`, scrub: 0.7, invalidateOnRefresh: true });
     gsap.to(".lane", { backgroundPositionX: () => `${-far() * 1.6}px`, ease: "none", scrollTrigger: along() });
     gsap.to(".street", { backgroundPositionX: () => `${-far() * 0.9}px`, ease: "none", scrollTrigger: along() });
     gsap.to(".road-town", { xPercent: -28, ease: "none", scrollTrigger: along() });
