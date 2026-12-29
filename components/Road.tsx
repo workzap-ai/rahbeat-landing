@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import { Device, Screen } from "./Device";
 import { Sky } from "./Sky";
@@ -8,16 +8,23 @@ import { gsap, useMotion } from "@/lib/motion";
 import { rs } from "@/lib/trades";
 import { Count } from "./Count";
 import { Skyline } from "./Hero";
+import { AiShot } from "./AiShot";
+import { Store, type Act } from "./Store";
 
-// One visit, then the end of the day. Times and figures match the design screens, all invented.
-export const STOPS = [
+// Two visits, then the end of the day. "act" opens the shop up and plays that step inside it. All names and figures are invented.
+type Stop = { time: string; shot: string; act?: Act; sign: string; title: string; text: string; toast: string; visits: number; order: number; paid: number };
+export const STOPS: Stop[] = [
   { time: "09:00", shot: "start", sign: "Depot", title: "Start the day", text: "One first check-in marks attendance and starts location sharing for the day.", toast: "Day started", visits: 0, order: 0, paid: 0 },
-  { time: "12:20", shot: "travel", sign: "On the way", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
-  { time: "12:31", shot: "home", sign: "Front door", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
-  { time: "12:34", shot: "visit", sign: "Shelf", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
-  { time: "12:40", shot: "order", sign: "Counter", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
-  { time: "12:47", shot: "paid", sign: "Cash desk", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment saved", visits: 2, order: 7560, paid: 50000 },
-  { time: "12:52", shot: "done", sign: "Next shop", title: "Visit done", text: "The truck moves on and the next stop is ready.", toast: "Visit done", visits: 3, order: 7560, paid: 50000 },
+  { time: "12:20", shot: "travel", sign: "Sana Traders", title: "Travel to the shop", text: "By truck or by motorcycle, with Google Maps guidance inside the app.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
+  { time: "12:31", shot: "home", act: "arrive", sign: "Sana Traders", title: "Get down and walk in", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
+  { time: "12:34", shot: "ai-camera", act: "photo", sign: "Sana Traders", title: "Photo of the shelf", text: "Any shelf in any trade: food, medicine, cosmetics, hardware, clothes.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
+  { time: "12:36", shot: "ai-shelf", act: "ai", sign: "Sana Traders", title: "AI reads the photo", text: "Brand names, price tags, cleanliness and empty space, with a score.", toast: "Shelf checked", visits: 2, order: 0, paid: 0 },
+  { time: "12:40", shot: "order", act: "order", sign: "Sana Traders", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
+  { time: "12:45", shot: "cheque", act: "cheque", sign: "Sana Traders", title: "Receive the cheque", text: "The shopkeeper hands it over, and the amount is entered.", toast: "Cheque received", visits: 2, order: 7560, paid: 0 },
+  { time: "12:47", shot: "ai-cheque", act: "saved", sign: "Sana Traders", title: "AI reads the cheque", text: "It reads the amount in figures and in words. A person checks and saves.", toast: "Payment saved", visits: 2, order: 7560, paid: 12500 },
+  { time: "12:52", shot: "done", act: "leave", sign: "Sana Traders", title: "Visit done", text: "Back to the truck or the bike, and on to the next stop.", toast: "Visit done", visits: 3, order: 7560, paid: 12500 },
+  { time: "12:55", shot: "travel", sign: "Noor Store", title: "On to the next shop", text: "The next shop is on the map, with the way to it.", toast: "Next: Noor Store", visits: 3, order: 7560, paid: 12500 },
+  { time: "13:15", shot: "home", act: "arrive", sign: "Noor Store", title: "Next visit", text: "The same steps at every door, as many shops as the day holds.", toast: "Checked in", visits: 3, order: 7560, paid: 12500 },
   { time: "17:45", shot: "ended", sign: "Depot", title: "Close the day", text: "Visits, orders and money in one summary for the owner.", toast: "Day ended", visits: 6, order: 92300, paid: 92500 },
 ];
 
@@ -91,17 +98,26 @@ export function Road() {
       show
         .from(q(".shot"), { y: 160, rotation: 14, scale: 0.7, autoAlpha: 0, duration: 0.7 })
         .from(q(".info > *"), { x: -60, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" }, 0.05)
+        .from(q(".said"), { scale: 0.3, autoAlpha: 0, duration: 0.45 }, 0.75);
+      // the plain stops have a shop card; the others open the shop up, which moves by itself
+      if (q(".pin").length) show
         .from(q(".shop"), { scaleY: 0, transformOrigin: "50% 100%", duration: 0.7 }, 0.1)
         .from(q(".awning path"), { scaleY: 0, transformOrigin: "50% 0%", duration: 0.4, stagger: 0.04 }, 0.35)
-        .from(q(".pin"), { y: -90, autoAlpha: 0, duration: 0.6, ease: "bounce.out" }, 0.55)
-        .from(q(".said"), { scale: 0.3, autoAlpha: 0, duration: 0.45 }, 0.75);
+        .from(q(".pin"), { y: -90, autoAlpha: 0, duration: 0.6, ease: "bounce.out" }, 0.55);
     });
   });
 
   const now = STOPS[at];
+  // each step plays from its beginning, and only once the road is on screen
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.5 });
+    watch.observe(root.current!);
+    return () => watch.disconnect();
+  }, []);
 
   return (
-    <section className="road-sec" id="road" ref={root} aria-labelledby="road-h">
+    <section className={`road-sec${now.act ? " indoors" : ""}${seen && now.shot === "travel" ? " going" : ""}`} id="road" ref={root} aria-labelledby="road-h">
       <div className="road-sky" />
       <div className="road-sun" aria-hidden="true" />
       <Sky />
@@ -121,21 +137,27 @@ export function Road() {
       </div>
 
       <ol className="track">
-        {STOPS.map((s) => (
-          <li className="stop" key={s.time}>
+        {STOPS.map((s, i) => (
+          <li className={`stop${s.act ? ` has-store a-${s.act}-stop` : ""}${seen && i === at ? " on" : ""}`} key={s.time}>
             <div className="info">
               <time>{s.time}</time>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </div>
             <div className="shot">
-              <Device os="droid"><Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `The app’s screen: ${s.title}`} /></Device>
+              <Device os="droid">{s.shot.startsWith("ai-") ? <AiShot step={s.shot.slice(3) as "camera" | "shelf" | "cheque"} /> : <Screen shot={s.shot} alt={s.shot === "travel" ? "Google Maps directions in the Android test build" : `The app’s screen: ${s.title}`} />}</Device>
               <span className="said">{s.toast}</span>
-              {s.shot === "visit" && <span className="fx flash" aria-hidden="true"><i /></span>}
             </div>
             <div className="place">
-              <span className="pin" aria-hidden="true" />
-              <Shop name={s.sign} />
+              {s.act ? (
+                // made only while its step is on, so it always starts from the beginning
+                seen && i === at && <Store act={s.act} sign={s.sign} />
+              ) : (
+                <>
+                  <span className="pin" aria-hidden="true" />
+                  <Shop name={s.sign} />
+                </>
+              )}
             </div>
           </li>
         ))}
@@ -143,6 +165,10 @@ export function Road() {
 
       <div className="ground" aria-hidden="true"><div className="lane" /></div>
       <Truck />
+      <div className="moto" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/story/bike.webp")} alt="" width={620} height={522} />
+      </div>
       <ol className="rail" aria-hidden="true">
         {STOPS.map((s, i) => <li key={s.time} className={i <= at ? "on" : ""}>{s.time}</li>)}
       </ol>
