@@ -570,7 +570,7 @@ main { overflow-x: clip; }
 /* ---- the road story: truck and motorcycle, the shop opened up, the salesperson on foot ---- */
 .road-sec .truck { left: calc(2vw + clamp(3.5rem, 7vw, 6.5rem)); }
 .moto { position: absolute; z-index: 5; left: 1vw; bottom: .7rem; width: clamp(5rem, min(11vw, 17svh), 10rem); animation: jolt .38s ease-in-out infinite alternate-reverse; }
-.moto svg { display: block; width: 100%; height: auto; overflow: visible; }
+.moto img { display: block; width: 100%; height: auto; }
 .road-sec .truck, .road-sec .moto { transition: opacity .35s; }
 .road-sec.indoors .truck, .road-sec.indoors .moto { opacity: 0; }
 .road-sec.going .truck { animation: jolt .45s ease-in-out infinite alternate, roll-in 2.2s ease-out both; }
@@ -595,7 +595,7 @@ main { overflow-x: clip; }
 .aishot .corners { position: absolute; inset: 4cqw; border: 1.4cqw solid #fff; border-radius: 5cqw; mask: linear-gradient(#000 0 0) top left / 14% 12% no-repeat, linear-gradient(#000 0 0) top right / 14% 12% no-repeat, linear-gradient(#000 0 0) bottom left / 14% 12% no-repeat, linear-gradient(#000 0 0) bottom right / 14% 12% no-repeat; }
 .aishot .take { display: grid; place-items: center; height: 13cqw; border-radius: 99px; background: #fff; color: var(--ink); font-size: 4.6cqw; font-weight: 600; }
 .aishot .white { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.stop.on .aishot .white { animation: blink .7s 2.6s; }
+.stop.on .aishot .white { animation: blink .7s 5.6s; }
 .aishot .sweep { position: absolute; left: 0; right: 0; top: 0; height: 1.2cqw; background: var(--blue); box-shadow: 0 0 5cqw 2cqw rgb(29 78 216 / .55); opacity: 0; }
 .stop.on .aishot .sweep { animation: scan 1.3s ease-in-out 3 alternate; }
 @keyframes scan { 0% { top: 0; opacity: 1; } 100% { top: 98%; opacity: 1; } }
@@ -614,28 +614,105 @@ main { overflow-x: clip; }
 .aishot .saved { margin-top: auto; display: grid; place-items: center; min-height: 13cqw; border-radius: 99px; background: #06512f; color: #fff; font-size: 4.4cqw; font-weight: 600; }
 .stop.on .aishot .saved { animation: appear .4s 4s both; }
 
-@media (min-width: 62rem) {
-  .stop.has-store { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.45fr); gap: 2rem; }
-  .stop.has-store .place { height: 100%; }
-  .stop.has-store .said { right: auto; left: 50%; translate: -50% 0; top: auto; bottom: -1.7rem; }
-}
-@media (max-width: 61.99rem) {
-  .stop.has-store { grid-template-rows: auto minmax(0, 1.15fr) minmax(0, 1fr); padding-bottom: 2.75rem; }
-  .stop.has-store .place { display: block; grid-row: 2; height: 100%; width: 100%; }
-  .stop.has-store .shot { grid-row: 3; }
-  .stop.has-store .info p { display: none; }
-  .road-sec .truck { left: calc(2vw + 3rem); }
-}
 /* the word beside the phone comes when the step has happened */
 .stop.has-store.on .said { animation: appear .4s var(--said, 1s) both; }
 .stop.a-arrive-stop { --said: 6.4s; }
-.stop.a-photo-stop { --said: 3.3s; }
+.stop.a-photo-stop { --said: 6s; }
 .stop.a-ai-stop { --said: 4.8s; }
-.stop.a-order-stop { --said: 3.6s; }
-.stop.a-saved-stop { --said: 3.6s; }
+.stop.a-order-stop { --said: 3.4s; }
+.stop.a-saved-stop { --said: 4.4s; }
 .stop.a-leave-stop { --said: 3s; }
 @media (max-width: 61.99rem) {
   .rail { gap: .3rem; }
   .rail li { font-size: 0; width: .5rem; height: .5rem; padding: 0; }
   .moto { bottom: 1.5rem; }
+}
+
+/* on foot, on the road itself: the shop stands by the road, large enough to walk into */
+.walker { position: absolute; z-index: 6; left: 0; top: 0; aspect-ratio: 276 / 600; background-repeat: no-repeat; background-size: 1700% 100%; background-position: 100% 0; pointer-events: none; filter: drop-shadow(0 .3rem .25rem rgb(12 27 51 / .25)); }
+.road-sec:has(.walker) .truck { animation: none; }
+.shop .doorway { fill: #0c1b33; }
+.stop.walk-stop .said { display: none; }
+@media (min-width: 62rem) {
+  .stop.walk-stop .place { height: min(22rem, 44svh); }
+  .stop.walk-stop.on .said { display: block; animation: appear .4s 5.8s both; }
+  .stop.walk-out.on .said { animation-delay: 1.4s; }
+}
+@media (max-width: 61.99rem) {
+  .stop.walk-stop { grid-template-rows: auto minmax(0, 1fr) minmax(0, .9fr); padding-bottom: 4rem; }
+  .stop.walk-stop .info p { display: none; }
+  .stop.walk-stop .shot { grid-row: 2; }
+  .stop.walk-stop .place { display: block; grid-row: 3; height: 100%; }
+  .stop.walk-stop .pin { display: none; }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes blink { 20% { opacity: .95; } }
+.stop.a-cheque-stop { --said: 2.8s; }
+
+/* inside the shop: the view fills the section, the app's screen stands beside it */
+.inside-view { position: absolute; inset: 0; z-index: 2; background: var(--mid); overflow: hidden; animation: enter .7s ease-out both; }
+.inside-view > svg { display: block; width: 100%; height: 100%; font-family: inherit; }
+.inside-view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(238 244 254 / .96) 0 18%, rgb(238 244 254 / 0) 40%), linear-gradient(rgb(238 244 254 / .9) 0 12%, rgb(238 244 254 / 0) 21%); }
+@keyframes enter { from { opacity: 0; scale: .7; } }
+.road-sec.indoors .track, .road-sec.indoors .road-top { position: relative; z-index: 3; }
+.road-sec.indoors .rail { z-index: 6; }
+/* the screen comes up from the phone in the salesperson's hand */
+.stop.a-photo-stop.on .shot > :first-child { animation: from-hand 1s 4.2s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes from-hand { from { opacity: 0; translate: -30vw -8vh; scale: .08; } 30% { opacity: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@media (min-width: 62rem) {
+  .stop.has-store .shot { grid-column: 3; justify-self: center; }
+  .stop.has-store .info { grid-column: 1; }
+  .stop.has-store { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .stop.has-store .place { display: none; }
+}
+@media (max-width: 61.99rem) {
+  .inside-view::after { background: linear-gradient(rgb(238 244 254 / .95) 0 34%, rgb(238 244 254 / 0) 48%); }
+  .stop.has-store { grid-template-rows: auto minmax(0, .8fr) minmax(0, 1fr); padding-bottom: 2.75rem; }
+  .stop.has-store .shot { grid-row: 3; }
+  .stop.has-store .place { display: none; }
+  .stop.has-store .info p { display: none; }
+}
+/* the words stay readable over the aisle, and the message sits under the screen */
+.stop.has-store .info, .stop.walk-stop .info { padding: 1rem 1.25rem; border-radius: 1.25rem; }
+.stop.has-store .info { background: rgb(255 255 255 / .94); box-shadow: var(--shadow); }
+.stop.has-store .said { right: auto; left: 50%; translate: -50% 0; top: auto; bottom: -1.7rem; }
+.road-sec.indoors .rail li { box-shadow: 0 0 0 1px var(--line); }
+.road-sec.indoors .rail li:not(.on) { background: var(--paper); color: var(--ink-2); }
+@media (max-width: 61.99rem) { .stop.has-store .info { padding: .4rem 1rem; } }
+
+/* beside the phone: goods into the order, the cheque into the app */
+.prop { position: absolute; left: 0; bottom: 30%; pointer-events: none; }
+.picks b { position: absolute; left: 2rem; bottom: calc(var(--i) * 3.4rem); padding: .45rem 1.1rem; border-radius: 99px; background: var(--blue); color: var(--paper); font-weight: 600; white-space: nowrap; box-shadow: var(--shadow); animation: pick 2.2s calc(.5s + var(--i) * .6s) both; }
+@keyframes pick { 0% { opacity: 0; translate: 6rem 0; } 20%, 62% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: -17rem 0; scale: .4; } }
+.bank-cheque { position: relative; display: block; width: 22rem; aspect-ratio: 2.25; container-type: inline-size; border-radius: .35rem; background: repeating-linear-gradient(115deg, rgb(23 138 91 / .06) 0 2px, transparent 2px 7px), linear-gradient(135deg, #f7fbf4, #e2f1e8 55%, #f4f8ee); color: #13233f; box-shadow: 0 1.5rem 2.5rem -1rem rgb(12 27 51 / .45), inset 0 0 0 1px #a9ccb8; font-size: .7rem; text-align: left; }
+.bank-cheque > span { position: absolute; display: block; white-space: nowrap; }
+.c-bank { left: 5%; top: 8%; line-height: 1.15; padding-left: 9cqw; }
+.c-bank i { position: absolute; left: 0; top: .1em; width: 7cqw; aspect-ratio: 1; border-radius: 50% 50% 50% 10%; background: linear-gradient(135deg, #0d6b43, #3bb47f); }
+.c-bank b { display: block; font-size: 4.4cqw; letter-spacing: .04em; }
+.c-bank small, .c-sign small { display: block; font-size: 2.4cqw; color: #5d6f88; }
+.c-date { right: 5%; top: 9%; display: flex !important; }
+.c-date i { width: 3.6cqw; height: 5cqw; display: grid; place-items: center; font-style: normal; font-size: 2.8cqw; border: 1px solid #8fb8a1; border-right: 0; }
+.c-date i:last-child { border-right: 1px solid #8fb8a1; }
+.c-pay, .c-words { left: 5%; right: 5%; border-bottom: 1px solid #8fb8a1; font-size: 3cqw; padding-bottom: .3cqw; }
+.c-pay { top: 34%; } .c-words { top: 50%; right: 36% !important; }
+.c-pay em, .c-words em { font-family: "Segoe Script", "Bradley Hand", cursive; font-style: normal; font-size: 3.8cqw; margin-left: 2cqw; color: #16337a; }
+.c-words em { font-size: 3cqw; }
+.c-pay u { position: absolute; right: 0; text-decoration: none; font-size: 2.4cqw; color: #5d6f88; }
+.c-amount { right: 5%; top: 47%; padding: 1cqw 2cqw; border: 1px solid #13233f; background: #fff; font-size: 2.6cqw; }
+.c-amount b { font-size: 4cqw; margin-left: 1cqw; }
+.c-sign { right: 5%; bottom: 17%; width: 28cqw; border-top: 1px solid #8fb8a1; text-align: center; }
+.c-sign svg { position: absolute; left: 8%; bottom: 100%; width: 84%; }
+.c-sign path { fill: none; stroke: #16337a; stroke-width: 2.2; stroke-linecap: round; }
+.c-micr { left: 14%; bottom: 5%; font-family: ui-monospace, Consolas, monospace; font-size: 3cqw; letter-spacing: .12em; }
+.prop.slip { left: -1rem; }
+.prop.to-cheque .bank-cheque { animation: hand-over 1.3s .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hand-over { from { opacity: 0; translate: 16rem 2rem; rotate: 9deg; } to { opacity: 1; translate: 0 0; rotate: -3deg; } }
+.prop.to-paid .bank-cheque { width: 17rem; animation: into-phone 3s .3s ease-in-out both; }
+@keyframes into-phone { 0% { opacity: 0; translate: 14rem 0; rotate: 7deg; } 25%, 55% { opacity: 1; translate: 1rem 0; rotate: -3deg; } 100% { opacity: 0; translate: -19rem 0; scale: .35; rotate: -12deg; } }
+@media (max-width: 61.99rem) {
+  .stop.with-prop .place { display: block; grid-row: 3; width: 100%; height: 100%; }
+  .stop.with-prop .prop { left: 0; right: 0; bottom: 20%; display: grid; justify-content: center; }
+  .stop.with-prop .bank-cheque { width: min(17rem, 72vw); }
+  .stop.p-none .place { display: none; }
+  .picks b { left: -3rem; }
 }

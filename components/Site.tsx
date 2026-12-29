@@ -53,7 +53,8 @@ export function Site() {
         const ride = ScrollTrigger.getById("ride");
         const y = s.scroll();
         const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
-        if (!ride) return;
+        // a re-measure scrolls the page to the top for a moment: that is not the time of day
+        if (!ride || (ScrollTrigger as unknown as { isRefreshing: unknown }).isRefreshing) return;
         clock.textContent = y < ride.start ? hm(Math.floor(480 + (y / ride.start) * 60))
           : y <= ride.end ? STOPS[Math.round(ride.progress * (STOPS.length - 1))].time
           : hm(Math.floor(1065 + ((y - ride.end) / Math.max(1, s.end - ride.end)) * 15));

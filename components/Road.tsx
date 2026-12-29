@@ -9,23 +9,26 @@ import { rs } from "@/lib/trades";
 import { Count } from "./Count";
 import { Skyline } from "./Hero";
 import { AiShot } from "./AiShot";
-import { RoadBike, Store, type Act } from "./Store";
-import { gsap as motion } from "gsap";
+import { Inside, type Act } from "./Inside";
+import { Walker } from "./Walker";
+import { Prop, type PropName } from "./Prop";
 
 // Two visits, then the end of the day. "act" opens the shop up and plays that step inside it. All names and figures are invented.
-type Stop = { time: string; shot: string; act?: Act; sign: string; title: string; text: string; toast: string; visits: number; order: number; paid: number };
+type Stop = { time: string; shot: string; act?: Act; prop?: PropName; walk?: "in" | "out"; sign: string; title: string; text: string; toast: string; visits: number; order: number; paid: number };
 export const STOPS: Stop[] = [
   { time: "09:00", shot: "start", sign: "Depot", title: "Start the day", text: "One first check-in marks attendance and starts location sharing for the day.", toast: "Day started", visits: 0, order: 0, paid: 0 },
-  { time: "12:20", shot: "travel", sign: "Sana Traders", title: "Travel to the shop", text: "By truck or by motorcycle, with Google Maps guidance inside the app.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
-  { time: "12:31", shot: "home", act: "arrive", sign: "Sana Traders", title: "Get down and walk in", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
-  { time: "12:34", shot: "ai-camera", act: "photo", sign: "Sana Traders", title: "Photo of the shelf", text: "Any shelf in any trade: food, medicine, cosmetics, hardware, clothes.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
-  { time: "12:36", shot: "ai-shelf", act: "ai", sign: "Sana Traders", title: "AI reads the photo", text: "Brand names, price tags, cleanliness and empty space, with a score.", toast: "Shelf checked", visits: 2, order: 0, paid: 0 },
-  { time: "12:40", shot: "order", act: "order", sign: "Sana Traders", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
-  { time: "12:45", shot: "cheque", act: "cheque", sign: "Sana Traders", title: "Receive the cheque", text: "The shopkeeper hands it over, and the amount is entered.", toast: "Cheque received", visits: 2, order: 7560, paid: 0 },
-  { time: "12:47", shot: "ai-cheque", act: "saved", sign: "Sana Traders", title: "AI reads the cheque", text: "It reads the amount in figures and in words. A person checks and saves.", toast: "Payment saved", visits: 2, order: 7560, paid: 12500 },
-  { time: "12:52", shot: "done", act: "leave", sign: "Sana Traders", title: "Visit done", text: "Back to the truck or the bike, and on to the next stop.", toast: "Visit done", visits: 3, order: 7560, paid: 12500 },
-  { time: "12:55", shot: "travel", sign: "Noor Store", title: "On to the next shop", text: "The next shop is on the map, with the way to it.", toast: "Next: Noor Store", visits: 3, order: 7560, paid: 12500 },
-  { time: "13:15", shot: "home", act: "arrive", sign: "Noor Store", title: "Next visit", text: "The same steps at every door, as many shops as the day holds.", toast: "Checked in", visits: 3, order: 7560, paid: 12500 },
+  { time: "12:20", shot: "travel", sign: "Sana Traders", title: "Travel to the shop", text: "Google Maps guidance inside the app: real roads, turns, time and distance left.", toast: "24 min to go", visits: 2, order: 0, paid: 0 },
+  { time: "12:31", shot: "home", walk: "in", sign: "Sana Traders", title: "Check in at the door", text: "The place and time are read once, when the visit starts.", toast: "Checked in", visits: 2, order: 0, paid: 0 },
+  { time: "12:32", shot: "visit", prop: "none", sign: "Sana Traders", title: "Open the visit", text: "Take a photo, order, payment and visit report, on one screen.", toast: "Visit open", visits: 2, order: 0, paid: 0 },
+  { time: "12:34", shot: "ai-camera", act: "photo", sign: "Sana Traders", title: "Photo of the shelf", text: "The picture is saved with the visit, not in a phone gallery.", toast: "Photo saved", visits: 2, order: 0, paid: 0 },
+  { time: "12:36", shot: "ai-shelf", prop: "none", sign: "Sana Traders", title: "AI reads the photo", text: "Brand labels, price tags, cleanliness and empty space, with a score.", toast: "Shelf checked", visits: 2, order: 0, paid: 0 },
+  { time: "12:40", shot: "order", prop: "order", sign: "Sana Traders", title: "Take the order", text: "Pick the items and quantities while standing at the counter.", toast: "Order Rs 7,560 sent", visits: 2, order: 7560, paid: 0 },
+  { time: "12:45", shot: "cheque", prop: "cheque", sign: "Sana Traders", title: "Receive the cheque", text: "The shopkeeper hands it over, and the amount is entered.", toast: "Cheque received", visits: 2, order: 7560, paid: 0 },
+  { time: "12:47", shot: "ai-cheque", prop: "none", sign: "Sana Traders", title: "AI reads the cheque", text: "It reads the amount in figures and in words. A person checks and saves.", toast: "Payment saved", visits: 2, order: 7560, paid: 12500 },
+  { time: "12:49", shot: "paid", prop: "paid", sign: "Sana Traders", title: "Record the money", text: "The amount and receipt number go on the record.", toast: "Payment saved", visits: 2, order: 7560, paid: 62500 },
+  { time: "12:52", shot: "done", walk: "out", sign: "Sana Traders", title: "Visit done", text: "The truck moves on and the next stop is ready.", toast: "Visit done", visits: 3, order: 7560, paid: 62500 },
+  { time: "12:55", shot: "travel", sign: "Noor Store", title: "On to the next shop", text: "The next shop is on the map, with the way to it.", toast: "Next: Noor Store", visits: 3, order: 7560, paid: 62500 },
+  { time: "13:15", shot: "home", walk: "in", sign: "Noor Store", title: "Next visit", text: "The same steps at every door, as many shops as the day holds.", toast: "Checked in", visits: 3, order: 7560, paid: 62500 },
   { time: "17:45", shot: "ended", sign: "Depot", title: "Close the day", text: "Visits, orders and money in one summary for the owner.", toast: "Day ended", visits: 6, order: 92300, paid: 92500 },
 ];
 
@@ -40,8 +43,11 @@ function Shop({ name }: { name: string }) {
       </g>
       <rect className="pane" x="38" y="132" width="92" height="62" rx="8" />
       <path className="goods" d="M48 184v-20h16v20zM72 184v-32h16v32zM96 184v-24h16v24z" />
-      <rect className="door" x="160" y="130" width="62" height="90" rx="8" />
-      <circle className="knob" cx="210" cy="178" r="4" />
+      <rect className="doorway" x="160" y="130" width="62" height="90" rx="8" />
+      <g className="door-leaf">
+        <rect className="door" x="160" y="130" width="62" height="90" rx="8" />
+        <circle className="knob" cx="210" cy="178" r="4" />
+      </g>
     </svg>
   );
 }
@@ -109,16 +115,6 @@ export function Road() {
   });
 
   const now = STOPS[at];
-  // the rider on the road sits, and the wheels turn
-  useEffect(() => {
-    const bike = root.current!.querySelector(".moto")!;
-    const ctx = motion.context(() => {
-      const sit = { "thigh-f": -72, "shin-f": 66, "thigh-b": -66, "shin-b": 60, "arm-f": -52, "fore-f": -26, "arm-b": -46, "fore-b": -24 };
-      for (const [k, v] of Object.entries(sit)) motion.set(bike.querySelector(`.${k}`), { rotation: v, svgOrigin: "0 0" });
-      motion.to(bike.querySelectorAll(".spoke"), { rotation: 360, svgOrigin: "0 0", duration: 0.5, ease: "none", repeat: -1 });
-    });
-    return () => ctx.revert();
-  }, []);
   // each step plays from its beginning, and only once the road is on screen
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -135,6 +131,9 @@ export function Road() {
       <Skyline className="road-town" seed={2} />
       <div className="street" aria-hidden="true" />
 
+      {/* made again for each step, so each one plays from its beginning */}
+      {seen && now.act && <Inside key={at} act={now.act} />}
+
       <div className="road-top">
         <div>
           <h2 id="road-h">Follow one day</h2>
@@ -149,7 +148,7 @@ export function Road() {
 
       <ol className="track">
         {STOPS.map((s, i) => (
-          <li className={`stop${s.act ? ` has-store a-${s.act}-stop` : ""}${seen && i === at ? " on" : ""}`} key={s.time}>
+          <li className={`stop${s.act ? ` has-store a-${s.act}-stop` : ""}${s.prop ? ` with-prop p-${s.prop}` : ""}${s.walk ? ` walk-stop walk-${s.walk}` : ""}${seen && i === at ? " on" : ""}`} key={s.time}>
             <div className="info">
               <time>{s.time}</time>
               <h3>{s.title}</h3>
@@ -160,10 +159,8 @@ export function Road() {
               <span className="said">{s.toast}</span>
             </div>
             <div className="place">
-              {s.act ? (
-                // made only while its step is on, so it always starts from the beginning
-                seen && i === at && <Store act={s.act} sign={s.sign} />
-              ) : (
+              {s.prop && seen && i === at && <Prop name={s.prop} />}
+              {!s.act && !s.prop && (
                 <>
                   <span className="pin" aria-hidden="true" />
                   <Shop name={s.sign} />
@@ -176,7 +173,11 @@ export function Road() {
 
       <div className="ground" aria-hidden="true"><div className="lane" /></div>
       <Truck />
-      <div className="moto" aria-hidden="true"><RoadBike /></div>
+      <div className="moto" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/story/bike.webp")} alt="" width={620} height={522} />
+      </div>
+      {seen && now.walk && <Walker key={at} way={now.walk} />}
       <ol className="rail" aria-hidden="true">
         {STOPS.map((s, i) => <li key={s.time} className={i <= at ? "on" : ""}>{s.time}</li>)}
       </ol>

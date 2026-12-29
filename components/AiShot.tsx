@@ -2,9 +2,9 @@ import { ShelfArt } from "./Art";
 
 // The app's photo screens, with what its AI reads: brand names, price tags, tidiness and gaps on a shelf,
 // and the two amounts on a cheque. The figures are an example, and a person always checks them.
-const shelf = <svg viewBox="0 0 720 640" role="img" aria-label="A shop shelf with branded goods and price tags"><ShelfArt /></svg>;
+const shelf = <svg viewBox="0 0 720 640" role="img" aria-label="A shop shelf with goods and price tags"><ShelfArt /></svg>;
 
-const SEEN = [["ok", "Brand names can be read"], ["fix", "Price tags missing on one shelf"], ["fix", "Empty space on a shelf"], ["fix", "Not clean: a jar has spilled"]];
+const SEEN = [["ok", "Brand labels can be seen"], ["fix", "Price tags missing on one shelf"], ["fix", "Empty space on a shelf"], ["fix", "Not clean: a jar has spilled"]];
 
 export function AiShot({ step }: { step: "camera" | "shelf" | "cheque" }) {
   if (step === "camera") {
