@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CityPick } from "./CityPick";
 
 // pi, Workzap's WhatsApp agent, as listed on workzap.ai/contact. Every enquiry starts there.
 const WHATSAPP = "17111374618";
-const TOPICS = ["Ask for a demo", "Get support"];
 const OTHER = "Other";
 const BUSINESS_TYPES = ["Distributor", "Wholesaler", "Manufacturer", "FMCG and food", "Pharmaceutical", "Electronics", "Cosmetics and personal care", "Building materials"];
-const CITIES = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Hyderabad", "Peshawar", "Quetta", "Gujranwala", "Sialkot", "Sargodha", "Bahawalpur", "Sukkur", "Larkana", "Abbottabad", "Mardan", "Gujrat", "Sahiwal", "Rahim Yar Khan"];
 
 /** A list to choose from; "Other" opens a box to type what is not in it. */
 function Pick({ name, label, list }: { name: string; label: string; list: string[] }) {
@@ -33,7 +32,7 @@ export function DemoForm() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const picked = (name: string) => d.get(name) === OTHER ? d.get(`${name}-other`) : d.get(name);
-    const text = `Rehbar: ${d.get("topic")}\nName: ${d.get("name")}\nBusiness: ${d.get("business")}\nBusiness type: ${picked("type")}\nCity: ${picked("city")}\nEmployees: ${d.get("employees")}\nLanguage: ${d.get("language")}\n${d.get("note") || ""}`.trim();
+    const text = `Rehbar: Ask for a demo\nName: ${d.get("name")}\nBusiness name: ${d.get("business")}\nBusiness type: ${picked("type")}\nCity: ${d.get("city")}\nEmployees: ${d.get("employees")}\nLanguage: ${d.get("language")}\n${d.get("note") || ""}`.trim();
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     setHref(url);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -41,19 +40,10 @@ export function DemoForm() {
 
   return (
     <form className="form" onSubmit={open} onChange={() => setHref("")}>
-      <fieldset>
-        <legend>What do you need?</legend>
-        {TOPICS.map((t, i) => (
-          <label className="chip" key={t}>
-            <input type="radio" name="topic" value={t} defaultChecked={i === 0} />
-            <span>{t}</span>
-          </label>
-        ))}
-      </fieldset>
       <label>Your name<input name="name" required autoComplete="name" maxLength={80} /></label>
-      <label>Business<input name="business" required autoComplete="organization" maxLength={80} /></label>
+      <label>Business name<input name="business" required autoComplete="organization" maxLength={80} /></label>
       <Pick name="type" label="Business type" list={BUSINESS_TYPES} />
-      <Pick name="city" label="City" list={CITIES} />
+      <CityPick />
       <label>Employees who need the app<input name="employees" type="number" inputMode="numeric" min={1} max={100000} required /></label>
       <fieldset>
         <legend>Preferred language</legend>

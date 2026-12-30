@@ -31,6 +31,7 @@ export function Pricing() {
           <label htmlFor="team">How many employees?</label>
           <output htmlFor="team">{n}</output>
           <input id="team" type="range" min={1} max={50} value={n} onChange={(e) => setN(Number(e.target.value))} />
+          {n >= FROM && <b className="off big">{OFF * 100}% discount applied</b>}
           <p className="total"><Count to={n * each(n)} show={rs} /><small>per month</small></p>
           <p className={`saving${n >= FROM ? " on" : ""}`} aria-live="polite">
             {n >= FROM ? `${rs(each(n))} each. You save ${rs(n * (PRICE - each(n)))} a month.` : `${rs(PRICE)} each. Add ${FROM - n} more to get ${OFF * 100}% off.`}
@@ -38,12 +39,15 @@ export function Pricing() {
           <a className="btn" href="#demo">Get a demo</a>
         </div>
         <table>
-          <caption>Price per month</caption>
-          <thead><tr><th scope="col">Employees</th><th scope="col">Each</th><th scope="col">Total</th></tr></thead>
+          <caption>Price per month <b className="off">{OFF * 100}% discount from {FROM} employees</b></caption>
+          <thead><tr><th scope="col">Employees</th><th scope="col">Discount</th><th scope="col">Each</th><th scope="col">Total</th></tr></thead>
           <tbody>
             {[1, 2, 5, 10, 25].map((k) => (
               <tr key={k} className={k >= FROM ? "deal" : ""}>
-                <th scope="row">{k}</th><td>{rs(each(k))}</td><td>{rs(k * each(k))}</td>
+                <th scope="row">{k}</th>
+                <td>{k >= FROM ? <b className="off">{OFF * 100}% off</b> : <span className="none">No discount</span>}</td>
+                <td>{k >= FROM && <s>{rs(PRICE)}</s>}{rs(each(k))}</td>
+                <td>{rs(k * each(k))}{k >= FROM && <small>You save {rs(k * (PRICE - each(k)))}</small>}</td>
               </tr>
             ))}
           </tbody>
