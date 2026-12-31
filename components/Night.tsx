@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, useMotion } from "@/lib/motion";
 import { DemoForm } from "./DemoForm";
+import { SupportForm } from "./SupportForm";
 import { Workzap } from "./Logo";
 import { Skyline } from "./Hero";
 
@@ -13,7 +14,9 @@ export function Night() {
   useMotion(root, () => {
     gsap.from(".moon", { y: 260, rotation: -90, autoAlpha: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top 90%", end: "top 10%", scrub: 0.8 } });
     gsap.from(".stars i", { scale: 0, ease: "back.out(3)", duration: 0.6, stagger: { each: 0.02, from: "random" }, scrollTrigger: { trigger: root.current, start: "top 70%" } });
-    gsap.from(".form > *", { y: 50, autoAlpha: 0, rotationX: -40, transformPerspective: 700, duration: 0.7, ease: "power3.out", stagger: 0.09, scrollTrigger: { trigger: ".form", start: "top 85%" } });
+    gsap.utils.toArray<HTMLFormElement>(".form").forEach((form) => {
+      gsap.from(form.children, { y: 50, autoAlpha: 0, rotationX: -40, transformPerspective: 700, duration: 0.7, ease: "power3.out", stagger: 0.09, scrollTrigger: { trigger: form, start: "top 85%" } });
+    });
     gsap.from(".night-town", { yPercent: 60, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: 0.5 } });
   });
 
@@ -32,6 +35,14 @@ export function Night() {
           <p>Salespeople, visit staff or both: ask for a demo. English and Urdu.</p>
         </div>
         <DemoForm />
+      </section>
+
+      <section className="ask support" id="support" aria-labelledby="support-h">
+        <div>
+          <h2 id="support-h">Need help?</h2>
+          <p>Write to Rehbar support on WhatsApp. It takes one minute.</p>
+        </div>
+        <SupportForm />
       </section>
 
       <Skyline className="night-town" seed={7} />

@@ -242,6 +242,7 @@ footer p { max-width: 38rem; font-size: .9rem; color: var(--ink-2); }
 .night { position: relative; overflow: hidden; background: linear-gradient(var(--ground), #2c3f73 14rem, #0c1b33 32rem); color: var(--paper); }
 .night .ask { position: relative; z-index: 1; padding-top: 9rem; }
 .night .ask h2 { color: var(--paper); }
+.night .ask.support { padding-top: 0; }
 .night .ask p { color: #c9d8f4; }
 .night .form { color: var(--ink); }
 .night .form p.hint { color: var(--ink-2); }

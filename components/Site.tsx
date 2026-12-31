@@ -10,9 +10,6 @@ import { Night } from "./Night";
 import { Opening } from "./Opening";
 import { Owner } from "./Owner";
 import { Road, STOPS } from "./Road";
-import { WHATSAPP } from "./DemoForm";
-
-const HELP = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello, I need help with Rehbar.")}`;
 
 const JOBS = ["Check in", "Take a photo", "Take the order", "Record the payment", "Send the report"];
 
@@ -29,7 +26,7 @@ export function Site() {
       .set(".curtain", { display: "none" });
 
     // headings rise word by word
-    gsap.utils.toArray<HTMLElement>(".head h2, #road-h, #ask-h").forEach((h) => {
+    gsap.utils.toArray<HTMLElement>(".head h2, #road-h, #ask-h, #support-h").forEach((h) => {
       const split = SplitText.create(h, { type: "words", mask: "words", wordsClass: "w" });
       gsap.from(split.words, { yPercent: 120, rotate: 8, duration: 0.8, ease: "expo.out", stagger: 0.07, scrollTrigger: { trigger: h, start: "top 90%" } });
     });
@@ -110,9 +107,9 @@ export function Site() {
       </main>
 
       <div className="help">
-        <a className="btn" href={HELP} target="_blank" rel="noopener noreferrer">
+        <a className="btn" href="#support">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" /><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" /></svg>
-          Open WhatsApp
+          Support
         </a>
       </div>
     </div>
