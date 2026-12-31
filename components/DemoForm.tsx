@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CityPick } from "./CityPick";
 
 // pi, Workzap's WhatsApp agent, as listed on workzap.ai/contact. Every enquiry starts there.
-const WHATSAPP = "17111374618";
+export const WHATSAPP = "17111374618";
 const OTHER = "Other";
 const BUSINESS_TYPES = ["Distributor", "Wholesaler", "Manufacturer", "FMCG and food", "Pharmaceutical", "Electronics", "Cosmetics and personal care", "Building materials"];
 
