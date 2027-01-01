@@ -874,3 +874,5 @@ footer .wz { color: #fff; }
 .doc .qr { width: 12rem; margin: 0 auto; }
 .doc .bad { background: #fde5e6; color: #9b1622; border-radius: .75rem; padding: .7rem .9rem; font-weight: 500; }
 .doc .draft { justify-self: start; background: #fff4e0; color: #6b4100; border-radius: 99px; padding: .25rem .9rem; font-size: .85rem; font-weight: 600; }
+.price-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.doc .pay-row .btn { flex: none; }

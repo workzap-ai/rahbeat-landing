@@ -99,7 +99,7 @@ function Send({ token, bill, sent }: { token: string; bill: Bill; sent: () => vo
     const wrong = !file?.size ? "Choose the receipt picture."
       : !TYPES.includes(file.type) || file.size > 5 * 1024 * 1024 ? "Use a JPG, PNG or WebP picture up to 5 MB."
       : !/^[A-Za-z0-9 _./-]{4,60}$/.test(transactionId) ? "Write the transaction ID as it is on your receipt."
-      : !paidOn ? "Choose the date you paid." : "";
+      : !paidOn ? "Choose the date you paid." : paidOn > today() ? "The date you paid cannot be in the future." : "";
     setError(wrong);
     if (wrong) return;
     setBusy(true);

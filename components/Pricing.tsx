@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useMotion } from "@/lib/motion";
 import { API } from "@/lib/lead";
+import { help } from "@/lib/links";
 import { rs } from "@/lib/trades";
 import { Count } from "./Count";
 
@@ -53,7 +54,10 @@ export function Pricing() {
           <p className={`saving${deal(n) ? " on" : ""}`} aria-live="polite">
             {deal(n) ? `${rs(each(n))} each. You save ${rs(n * (PRICE - each(n)))} a month.` : percent > 0 ? `${rs(PRICE)} each. Add ${FROM - n} more to get ${percent}% off.` : `${rs(PRICE)} each.`}
           </p>
-          <a className="btn" href="#demo">Get a demo</a>
+          <div className="price-acts">
+            <a className="btn" href={help(`I want to subscribe\nEmployees: ${n}\nName: \nBusiness name: `)} target="_blank" rel="noopener noreferrer">Subscribe on WhatsApp</a>
+            <a className="btn ghost" href="#demo">Get a demo</a>
+          </div>
         </div>
         <table>
           <caption>Price per month {percent > 0 && <b className="off">{percent}% discount from {FROM} employees</b>}</caption>
@@ -71,7 +75,7 @@ export function Pricing() {
         </table>
       </div>
       <ol className="pay-steps" aria-label="How you pay">
-        <li><b>Ask for a demo</b>We agree your team size and send you a payment link.</li>
+        <li><b>Subscribe on WhatsApp</b>We agree your team size and send you a payment link.</li>
         <li><b>Pay and upload the receipt</b>Easypaisa, JazzCash or bank. A person checks the money arrived.</li>
         <li><b>Set your password</b>Sign in on the website and see your team.</li>
       </ol>
