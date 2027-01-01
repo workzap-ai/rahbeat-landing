@@ -11,13 +11,19 @@ export const reloadOnNewLink = () => {
   return () => window.removeEventListener("hashchange", again);
 };
 
+export type Mismatch = { fields: ("transactionId" | "paidOn")[]; receipt: { transactionId?: string | null; paidOn?: string | null } };
+export type Reading = { state: "read"; transactionId: string | null; paidOn: string | null; amount: number | null } | { state: "unclear" } | { state: "off" };
+
 export class Refused extends Error {
-  constructor(public status: number, message = "") { super(message); }
+  constructor(public status: number, message = "", public mismatch?: Mismatch) { super(message); }
 }
 
 export async function post<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(`${API}/api/rb/v1/public/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(30_000) });
   const json = await res.json().catch(() => null);
   if (res.ok && json) return json as T;
-  throw new Refused(res.status, json?.error?.message);
+  // a refusal is either { error: { message, fields, receipt } } or those at the top
+  const e = typeof json?.error === "object" && json.error ? json.error : json;
+  const mismatch = res.status === 409 && Array.isArray(e?.fields) ? { fields: e.fields, receipt: e.receipt ?? {} } : undefined;
+  throw new Refused(res.status, e?.message, mismatch);
 }

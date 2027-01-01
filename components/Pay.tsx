@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { help } from "@/lib/links";
-import { post, Refused, reloadOnNewLink, type Bill, type Method } from "@/lib/pay";
+import { post, Refused, reloadOnNewLink, type Bill, type Method, type Mismatch, type Reading } from "@/lib/pay";
 
 const NAMES = { easypaisa: "Easypaisa", jazzcash: "JazzCash", bank: "Bank transfer" };
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -83,39 +83,79 @@ export function Pay() {
   );
 }
 
+const WRONG = { transactionId: "The transaction ID does not match your receipt.", paidOn: "The date does not match your receipt." };
+const UNCLEAR = "The picture is not clear. Choose a clearer picture of your receipt.";
+const dmy = (d: string) => d.split("-").reverse().join("/");
+
 function Send({ token, bill, sent }: { token: string; bill: Bill; sent: () => void }) {
   const [method, setMethod] = useState(bill.methods[0].method);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [txn, setTxn] = useState("");
+  const [paid, setPaid] = useState(today);
+  const [picture, setPicture] = useState<{ path: string; unclear: boolean; amount: number | null } | null>(null);
+  const [mismatch, setMismatch] = useState<Mismatch | null>(null);
   const requestId = useRef("");
+  const latest = useRef(0);
   const chosen = bill.methods.find((m) => m.method === method) ?? bill.methods[0];
 
-  async function send(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const file = form.get("file") as File;
-    const transactionId = String(form.get("txn") ?? "").trim();
-    const paidOn = String(form.get("paid") ?? "");
-    const wrong = !file?.size ? "Choose the receipt picture."
-      : !TYPES.includes(file.type) || file.size > 5 * 1024 * 1024 ? "Use a JPG, PNG or WebP picture up to 5 MB."
-      : !/^[A-Za-z0-9 _./-]{4,60}$/.test(transactionId) ? "Write the transaction ID as it is on your receipt."
-      : !paidOn ? "Choose the date you paid." : paidOn > today() ? "The date you paid cannot be in the future." : "";
-    setError(wrong);
-    if (wrong) return;
-    setBusy(true);
+  async function choose(file: File | undefined) {
+    const turn = ++latest.current;
+    setPicture(null);
+    setMismatch(null);
+    setError("");
+    if (!file) return setReading(false);
+    if (!TYPES.includes(file.type) || file.size > 5 * 1024 * 1024) return setError("Use a JPG, PNG or WebP picture up to 5 MB.");
+    setReading(true);
     try {
       const to = await post<{ path: string; uploadUrl: string }>("pay/receipt-upload", { token, contentType: file.type, bytes: file.size });
       const put = await fetch(to.uploadUrl, { method: "PUT", body: file, headers: { "content-type": file.type } });
-      if (!put.ok) return setError("The picture did not upload. Try again.");
+      if (!put.ok) throw new Refused(put.status);
+      // when the picture cannot be read for us, the payer types it
+      const read = await post<Reading>("pay/receipt-read", { token, path: to.path }).catch((): Reading => ({ state: "off" }));
+      if (turn !== latest.current) return;
+      setPicture({ path: to.path, unclear: read.state === "unclear", amount: read.state === "read" ? read.amount : null });
+      if (read.state === "read") {
+        if (read.transactionId) setTxn(read.transactionId);
+        if (read.paidOn) setPaid(read.paidOn);
+      }
+    } catch {
+      if (turn === latest.current) setError("The picture did not upload. Check your internet and choose it again.");
+    } finally {
+      if (turn === latest.current) setReading(false);
+    }
+  }
+
+  async function send(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const transactionId = txn.trim();
+    const wrong = !picture ? "Choose the receipt picture."
+      : picture.unclear ? UNCLEAR
+      : !/^[A-Za-z0-9 _./-]{4,60}$/.test(transactionId) ? "Write the full transaction ID from your receipt."
+      : !paid ? "Choose the date you paid."
+      : paid > today() ? "The date you paid cannot be in the future." : "";
+    setError(wrong);
+    if (wrong || !picture) return;
+    setBusy(true);
+    try {
       requestId.current ||= crypto.randomUUID();
-      await post("pay/receipt", { token, requestId: requestId.current, months: bill.months, method: chosen.method, transactionId, paidOn, path: to.path });
+      // pressed again with nothing changed after a mismatch: the payer says the typed values are right
+      await post("pay/receipt", { token, requestId: requestId.current, months: bill.months, method: chosen.method, transactionId, paidOn: paid, path: picture.path, ...(mismatch ? { confirmMismatch: true } : {}) });
       sent();
     } catch (x) {
-      setError(x instanceof Refused && x.message ? x.message : "This did not go through. Check your internet and try again.");
+      if (x instanceof Refused && x.mismatch) setMismatch(x.mismatch);
+      else setError(x instanceof Refused && x.status === 422 ? UNCLEAR : x instanceof Refused && x.message ? x.message : "This did not go through. Check your internet and try again.");
     } finally {
       setBusy(false);
     }
   }
+
+  const note = (field: "transactionId" | "paidOn") => {
+    if (!mismatch?.fields.includes(field)) return null;
+    const shown = mismatch.receipt[field];
+    return <p className="bad" role="alert">{WRONG[field]}{shown && ` It shows ${field === "paidOn" ? dmy(shown) : shown}.`}</p>;
+  };
 
   return (
     <>
@@ -129,11 +169,17 @@ function Send({ token, bill, sent }: { token: string; bill: Bill; sent: () => vo
       <section className="card">
         <h2>2. Upload your receipt</h2>
         <form onSubmit={send} noValidate>
-          <label>Photo or screenshot of the receipt<input name="file" type="file" accept={TYPES.join(",")} /></label>
-          <label>Transaction ID (written on your receipt)<input name="txn" autoComplete="off" maxLength={60} /></label>
-          <label>Date you paid<input name="paid" type="date" max={today()} defaultValue={today()} /></label>
+          <label>Photo or screenshot of the receipt<input type="file" accept={TYPES.join(",")} onChange={(e) => choose(e.target.files?.[0])} /></label>
+          {reading && <p role="status">Reading your receipt…</p>}
+          {picture?.unclear && <p className="bad" role="alert">{UNCLEAR}</p>}
+          {picture && !picture.unclear && <p>Check these against your receipt.</p>}
+          <label>Transaction ID (all of it)<input value={txn} onChange={(e) => { setTxn(e.target.value); setMismatch(null); }} autoComplete="off" maxLength={60} /></label>
+          {note("transactionId")}
+          <label>Date you paid<input type="date" max={today()} value={paid} onChange={(e) => { setPaid(e.target.value); setMismatch(null); }} /></label>
+          {note("paidOn")}
+          {picture?.amount != null && <p>Amount on your receipt: {rs(bill, picture.amount)}</p>}
           {error && <p className="bad" role="alert">{error}</p>}
-          <button className="btn" disabled={busy}>{busy ? "Sending…" : "Send receipt"}</button>
+          <button className="btn" disabled={busy || reading}>{busy ? "Sending…" : mismatch ? "Send anyway" : "Send receipt"}</button>
         </form>
       </section>
     </>
