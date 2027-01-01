@@ -70,6 +70,11 @@ export function Pricing() {
           </tbody>
         </table>
       </div>
+      <ol className="pay-steps" aria-label="How you pay">
+        <li><b>Ask for a demo</b>We agree your team size and send you a payment link.</li>
+        <li><b>Pay and upload the receipt</b>Easypaisa, JazzCash or bank. A person checks the money arrived.</li>
+        <li><b>Set your password</b>Sign in on the website and see your team.</li>
+      </ol>
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { saveLead } from "@/lib/lead";
-import { WHATSAPP } from "./DemoForm";
+import { WHATSAPP } from "@/lib/links";
 import { Phone } from "./Phone";
 
 /** Writes the message for you, keeps your name and number so we can call back, and opens WhatsApp. */

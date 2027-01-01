@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { saveLead } from "@/lib/lead";
+import { WHATSAPP } from "@/lib/links";
 import { CityPick } from "./CityPick";
 import { Phone } from "./Phone";
 
-// pi, Workzap's WhatsApp agent, as listed on workzap.ai/contact. Every enquiry starts there.
-export const WHATSAPP = "17111374618";
 const OTHER = "Other";
 const BUSINESS_TYPES = ["Distributor", "Wholesaler", "Manufacturer", "FMCG and food", "Pharmaceutical", "Electronics", "Cosmetics and personal care", "Building materials"];
 
