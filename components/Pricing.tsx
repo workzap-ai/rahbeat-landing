@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useMotion } from "@/lib/motion";
+import { API } from "@/lib/lead";
 import { rs } from "@/lib/trades";
 import { Count } from "./Count";
 
 // Owner's rule: 1,500 for each employee; from 5 employees, 10% off. The super admin can change it, so the
 // figures are read from the server; these stay when the read fails.
 const DEFAULT = { price: 1500, from: 5, percent: 10 };
-const API = process.env.NEXT_PUBLIC_RAHBEAT_API_URL || "https://api-production-1f9a3cee.up.railway.app";
 const whole = (v: unknown, min: number, max: number): v is number => typeof v === "number" && Number.isInteger(v) && v >= min && v <= max;
 
 function usePrice() {
